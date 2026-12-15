@@ -49,6 +49,13 @@ ul.plain li{padding-block:.9rem;border-bottom:1px solid color-mix(in srgb,var(--
 .contact h2{color:var(--band-gold)}
 .contact a.mail{font-size:1.35rem;color:var(--band-gold);direction:ltr;unicode-bidi:isolate}
 .contact p{margin:.5rem 0 0}
+.contact-form{max-width:42rem;margin:2rem auto 0;display:grid;gap:1rem;text-align:start}
+.contact-form label{display:grid;gap:.4rem;color:var(--band-ink);font-size:.95rem}
+.contact-form input,.contact-form textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:.4rem;padding:.75rem 1rem}
+.contact-form textarea{min-height:9rem;resize:vertical}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--band-gold);outline-offset:2px}
+.contact-form button{justify-self:start;font:inherit;font-weight:600;color:var(--band);background:var(--band-gold);border:0;border-radius:.4rem;padding:.7rem 1.5rem;cursor:pointer}
+.contact-form button:hover{background:var(--gold);color:var(--bg)}
 footer{background:var(--band);color:var(--band-ink);text-align:center;padding:1.2rem;font-size:.85rem;opacity:.9}
 header.top{display:block;padding-block:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
@@ -226,7 +233,7 @@ html[dir] .card:hover h3{translate:none}
 <p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p></li>
 <li class="proj card gym-project"><div class="shot"><img src="assets/gym-system.png" alt="لقطة من واجهة تسجيل الدخول لنظام إدارة نادي مراس الرياضي"></div>
 <h3 data-ar="مراس | نظام لإدارة صالة رياضية" data-en="Miras | Gym Management System">مراس | نظام لإدارة صالة رياضية</h3>
-<p data-ar="نظام لإدارة صالة رياضية." data-en="A system for managing a gym.">نظام لإدارة صالة رياضية.</p></li>
+<p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p></li>
 </ul>
 </div></section>
 
@@ -250,6 +257,15 @@ html[dir] .card:hover h3{translate:none}
 <a class="mail" href="mailto:manarbasim.2000@gmail.com">manarbasim.2000@gmail.com</a>
 <button class="copy" id="copy" type="button" data-ar="نسخ البريد" data-en="Copy email">نسخ البريد</button>
 <p data-ar="غزة، فلسطين" data-en="Gaza, Palestine">غزة، فلسطين</p>
+<form class="contact-form" action="https://formsubmit.co/manarbasim.2000@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from Manar Basim’s portfolio">
+<input type="hidden" name="_template" value="table">
+<label for="contact-name"><span data-ar="الاسم" data-en="Name">Name</span><input id="contact-name" type="text" name="name" autocomplete="name" required placeholder="Your name" data-ar-placeholder="اسمك" data-en-placeholder="Your name"></label>
+<label for="contact-email"><span data-ar="البريد الإلكتروني" data-en="Email address">Email address</span><input id="contact-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com" data-ar-placeholder="بريدك الإلكتروني" data-en-placeholder="you@example.com"></label>
+<label for="contact-subject"><span data-ar="الموضوع" data-en="Subject">Subject</span><input id="contact-subject" type="text" name="subject" required placeholder="How can I help?" data-ar-placeholder="كيف يمكنني مساعدتك؟" data-en-placeholder="How can I help?"></label>
+<label for="contact-message"><span data-ar="الرسالة" data-en="Message">Message</span><textarea id="contact-message" name="message" required placeholder="Write your message here" data-ar-placeholder="اكتبي رسالتك هنا" data-en-placeholder="Write your message here"></textarea></label>
+<button type="submit" data-ar="إرسال الرسالة" data-en="Send message">Send message</button>
+</form>
 <div class="social">
 <a href="https://www.linkedin.com/in/manar-basim-58a093204/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/manar2000-eng" target="_blank" rel="noopener">GitHub</a>
@@ -266,6 +282,7 @@ document.documentElement.lang=en?'en':'ar';
 document.documentElement.dir=en?'ltr':'rtl';
 btn.textContent=en?'عربي':'English';
 document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=en?el.dataset.en:el.dataset.ar;});
+document.querySelectorAll('[data-ar-placeholder]').forEach(function(el){el.placeholder=en?el.dataset.enPlaceholder:el.dataset.arPlaceholder;});
 }
 applyLanguage();
 btn.addEventListener('click',function(){en=!en;applyLanguage();});
