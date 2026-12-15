@@ -47,15 +47,16 @@ ul.plain li{padding-block:.9rem;border-bottom:1px solid color-mix(in srgb,var(--
 .exp span{color:var(--muted)}
 .contact{background:var(--band);color:var(--band-ink);border:0;text-align:center}
 .contact h2{color:var(--band-gold)}
-.contact a.mail{font-size:1.35rem;color:var(--band-gold);direction:ltr;unicode-bidi:isolate}
 .contact p{margin:.5rem 0 0}
-.contact-form{max-width:42rem;margin:2rem auto 0;display:grid;gap:1rem;text-align:start}
-.contact-form label{display:grid;gap:.4rem;color:var(--band-ink);font-size:.95rem}
-.contact-form input,.contact-form textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:.4rem;padding:.75rem 1rem}
-.contact-form textarea{min-height:9rem;resize:vertical}
-.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--band-gold);outline-offset:2px}
-.contact-form button{justify-self:start;font:inherit;font-weight:600;color:var(--band);background:var(--band-gold);border:0;border-radius:.4rem;padding:.7rem 1.5rem;cursor:pointer}
-.contact-form button:hover{background:var(--gold);color:var(--bg)}
+.contact-form{max-width:46rem;margin:2.2rem auto 0;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;text-align:start;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--band) 18%,var(--surface)));border:1px solid color-mix(in srgb,var(--band-gold) 24%,transparent);border-radius:1rem;box-shadow:0 18px 42px rgba(0,0,0,.16)}
+.contact-form label{display:grid;gap:.45rem;color:var(--band-ink);font-size:.9rem;font-weight:500}
+.contact-form .wide,.contact-form button{grid-column:1/-1}
+.contact-form input,.contact-form textarea{width:100%;font:inherit;color:var(--band-ink);background:color-mix(in srgb,var(--band) 82%,var(--surface));border:1px solid color-mix(in srgb,var(--band-ink) 14%,transparent);border-radius:.6rem;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:.8}
+.contact-form textarea{min-height:8.5rem;resize:vertical}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:0;border-color:var(--band-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--band-gold) 22%,transparent)}
+.contact-form button{justify-self:start;font:inherit;font-weight:600;color:var(--band);background:var(--band-gold);border:0;border-radius:.6rem;padding:.75rem 1.5rem;cursor:pointer;transition:translate .2s,background .2s}
+.contact-form button:hover{translate:0 -2px;background:var(--gold);color:var(--bg)}
 footer{background:var(--band);color:var(--band-ink);text-align:center;padding:1.2rem;font-size:.85rem;opacity:.9}
 header.top{display:block;padding-block:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
@@ -82,9 +83,6 @@ button.lang:hover{background:var(--gold);color:var(--bg)}
 html[dir=rtl] .proj:hover h3{translate:-.6rem 0}
 .tags span{transition:translate .25s,background .25s,color .25s}
 .tags span:hover{translate:0 -3px;background:var(--gold);color:var(--bg)}
-button.copy{font:inherit;font-size:.9rem;margin-inline-start:1rem;background:none;color:var(--band-ink);border:1px solid var(--band-gold);border-radius:2rem;padding:.2rem 1rem;cursor:pointer;transition:background .25s,color .25s}
-button.copy:hover{background:var(--band-gold);color:var(--band)}
-button.copy:focus-visible{outline:2px solid var(--band-gold);outline-offset:3px}
 #bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30}
 html[dir=rtl] #bar{transform-origin:right;left:auto;right:0}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -169,9 +167,12 @@ html[dir] .card:hover h3{translate:none}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot i{position:absolute;top:.55rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--gold);opacity:.6}
 .shot i:nth-child(1){left:.6rem}.shot i:nth-child(2){left:1.3rem}.shot i:nth-child(3){left:2rem}
-.social{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
-.social a{color:var(--band-ink);text-decoration:none;border-bottom:1px solid var(--band-gold);padding-bottom:.15rem;transition:color .25s}
-.social a:hover,.social a:focus-visible{color:var(--band-gold)}
+.social{display:flex;gap:.65rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
+.social a{width:2.8rem;height:2.8rem;display:grid;place-items:center;color:var(--band-ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--band-ink) 24%,transparent);border-radius:50%;transition:translate .2s,color .2s,border-color .2s,background .2s}
+.social a svg{width:1.15rem;height:1.15rem;display:block;fill:currentColor}
+.social a.mail{width:auto;height:2.8rem;display:inline-flex;gap:.55rem;padding-inline:1rem;border-radius:999px;color:var(--band-gold);direction:ltr;unicode-bidi:isolate}
+.social a:hover,.social a:focus-visible{translate:0 -2px;color:var(--band-gold);border-color:var(--band-gold);background:color-mix(in srgb,var(--band-gold) 9%,transparent);outline-offset:3px}
+@media (max-width:600px){.contact-form{grid-template-columns:1fr;padding:1.1rem}.contact-form .wide,.contact-form button{grid-column:auto}}
 .fp{position:fixed;inset-inline-start:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:.4rem;align-items:center;background:var(--band);color:var(--band-ink);padding:.4rem .6rem;border-radius:2rem;font-size:.85rem;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .fp button{font:inherit;background:none;color:inherit;border:1px solid var(--band-gold);border-radius:2rem;padding:.1rem .8rem;cursor:pointer}
 .fp button[aria-pressed=true]{background:var(--band-gold);color:var(--band)}
@@ -254,22 +255,21 @@ html[dir] .card:hover h3{translate:none}
 
 <section id="contact" class="contact"><div class="wrap">
 <h2 data-ar="لنبنِ شيئاً معاً" data-en="Let’s build something together">لنبنِ شيئاً معاً</h2>
-<a class="mail" href="mailto:manarbasim.2000@gmail.com">manarbasim.2000@gmail.com</a>
-<button class="copy" id="copy" type="button" data-ar="نسخ البريد" data-en="Copy email">نسخ البريد</button>
 <p data-ar="غزة، فلسطين" data-en="Gaza, Palestine">غزة، فلسطين</p>
 <form class="contact-form" action="https://formsubmit.co/manarbasim.2000@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New message from Manar Basim’s portfolio">
 <input type="hidden" name="_template" value="table">
 <label for="contact-name"><span data-ar="الاسم" data-en="Name">Name</span><input id="contact-name" type="text" name="name" autocomplete="name" required placeholder="Your name" data-ar-placeholder="اسمك" data-en-placeholder="Your name"></label>
 <label for="contact-email"><span data-ar="البريد الإلكتروني" data-en="Email address">Email address</span><input id="contact-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com" data-ar-placeholder="بريدك الإلكتروني" data-en-placeholder="you@example.com"></label>
-<label for="contact-subject"><span data-ar="الموضوع" data-en="Subject">Subject</span><input id="contact-subject" type="text" name="subject" required placeholder="How can I help?" data-ar-placeholder="كيف يمكنني مساعدتك؟" data-en-placeholder="How can I help?"></label>
-<label for="contact-message"><span data-ar="الرسالة" data-en="Message">Message</span><textarea id="contact-message" name="message" required placeholder="Write your message here" data-ar-placeholder="اكتبي رسالتك هنا" data-en-placeholder="Write your message here"></textarea></label>
+<label class="wide" for="contact-subject"><span data-ar="الموضوع" data-en="Subject">Subject</span><input id="contact-subject" type="text" name="subject" required placeholder="How can I help?" data-ar-placeholder="كيف يمكنني مساعدتك؟" data-en-placeholder="How can I help?"></label>
+<label class="wide" for="contact-message"><span data-ar="الرسالة" data-en="Message">Message</span><textarea id="contact-message" name="message" required placeholder="Write your message here" data-ar-placeholder="اكتبي رسالتك هنا" data-en-placeholder="Write your message here"></textarea></label>
 <button type="submit" data-ar="إرسال الرسالة" data-en="Send message">Send message</button>
 </form>
 <div class="social">
-<a href="https://www.linkedin.com/in/manar-basim-58a093204/" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://github.com/manar2000-eng" target="_blank" rel="noopener">GitHub</a>
-<a href="https://www.instagram.com/manarbasim._/" target="_blank" rel="noopener">Instagram</a>
+<a class="mail" href="mailto:manarbasim.2000@gmail.com" aria-label="Email Manar" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 5.5h16.4A1.8 1.8 0 0 1 22 7.3v9.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 16.7V7.3a1.8 1.8 0 0 1 1.8-1.8Zm.1 2 8.1 6.1 8.1-6.1H3.9Zm16.1 9V9.5l-7.4 5.6a1 1 0 0 1-1.2 0L4 9.5v7h16Z"/></svg><span>manarbasim.2000@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/manar-basim-58a093204/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.27 2.36 4.27 5.43v6.31ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+<a href="https://github.com/manar2000-eng" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.29-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.65.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+<a href="https://www.instagram.com/manarbasim._/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
 </div>
 </div></section>
 <footer>© 2026 Manar Basim Abu Alatta</footer>
@@ -320,10 +320,6 @@ var T={ar:['مواقع وتطبيقات ويب','لوحات تحكم','أنظم�
 function setR(){rot.textContent=T[root.lang==='en'?'en':'ar'][ri];}
 setR();lb.addEventListener('click',setR);
 if(!rm)setInterval(function(){rot.style.opacity=0;rot.style.transform='translateY(6px)';setTimeout(function(){ri=(ri+1)%4;setR();rot.style.opacity=1;rot.style.transform='none';},400);},2800);
-var cb=d.getElementById('copy'),ct;
-cb.onclick=function(){try{navigator.clipboard.writeText('manarbasim.2000@gmail.com').catch(function(){});}catch(e){}
-clearTimeout(ct);cb.textContent=root.lang==='en'?'Copied ✓':'تم النسخ ✓';
-ct=setTimeout(function(){cb.textContent=root.lang==='en'?cb.dataset.en:cb.dataset.ar;},1800);};
 })();
 </script>
 <script>
