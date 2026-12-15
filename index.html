@@ -148,7 +148,7 @@ body{overflow-x:clip}
 .photo{translate:none}
 #projects .plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.6rem}
 #projects .plain li{padding:0;border:0}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(20,33,61,.10)}.featured-project .shot{background:linear-gradient(135deg,var(--band),#26365C);color:var(--band-ink);font-weight:700;letter-spacing:.12em}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(20,33,61,.10)}.featured-project .shot{aspect-ratio:2.1/1;background:linear-gradient(135deg,var(--band),#26365C);color:var(--band-ink);font-weight:700;letter-spacing:.12em}.featured-project .shot img{object-position:center top}
 .card{background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:.7rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
 html .card.proj{transition:translate .3s,box-shadow .3s,border-color .3s}
 .card:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 14px 30px rgba(20,33,61,.18)}
@@ -216,8 +216,8 @@ html[dir] .card:hover h3{translate:none}
 <section id="projects"><div class="wrap">
 <h2 data-ar="مشاريع مختارة" data-en="Selected projects">مشاريع مختارة</h2>
 <ul class="plain project-grid">
-<li class="proj card featured-project"><div class="shot"><i></i><i></i><i></i><span>MANARA · DIGITAL LIBRARY</span></div>
-<h3 data-ar="منارة | منصة المكتبة الرقمية" data-en="Manara | Digital Library Platform">منارة | منصة المكتبة الرقمية</h3>
+<li class="proj card featured-project"><div class="shot"><img src="assets/manara-library.png" alt="لقطة من الصفحة الرئيسية لمنصة منارة للمكتبة الرقمية"></div>
+<h3 data-ar="منارة، منصة لإدارة الكتب واستعارتها رقميًا" data-en="Manara | Digital Book and Borrowing Management Platform">منارة، منصة لإدارة الكتب واستعارتها رقميًا</h3>
 <p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p></li>
 <li class="proj card"><div class="shot"><i></i><i></i><i></i><span>Coworking SaaS</span></div>
 <h3 data-ar="إدارة مساحات العمل" data-en="Coworking space management">إدارة مساحات العمل</h3>
