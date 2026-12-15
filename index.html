@@ -150,6 +150,8 @@ body{overflow-x:clip}
 #projects .plain li{padding:0;border:0}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(20,33,61,.10)}.featured-project .shot{aspect-ratio:2.1/1;background:linear-gradient(135deg,var(--band),#26365C);color:var(--band-ink);font-weight:700;letter-spacing:.12em}.featured-project .shot img{object-position:center top}
 .card{background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:.7rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+#projects .plain li.card{padding:1.15rem;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+#projects .plain li.card:hover{border-color:var(--gold)}
 html .card.proj{transition:translate .3s,box-shadow .3s,border-color .3s}
 .card:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 14px 30px rgba(20,33,61,.18)}
 .card::after{display:none}
