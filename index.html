@@ -7,9 +7,9 @@
 <meta name="claude:search" content="Bilingual Arabic and English personal portfolio of a full-stack web developer and computer engineering graduate based in Gaza. Shows services, selected projects, experience and contact details. Calm, formal look in ivory, deep navy and gold. Similar to a developer resume website.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#FBF8F0;--surface:#F2EDE1;--ink:#14213D;--muted:#4A5470;--gold:#9A7623;--band:#14213D;--band-ink:#FBF8F0;--band-gold:#D4B063;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1730;--surface:#16224A;--ink:#F3ECD9;--muted:#B6BCD0;--gold:#D4B063;--band:#070D1E;--band-ink:#F3ECD9;--band-gold:#D4B063;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0E1730;--surface:#16224A;--ink:#F3ECD9;--muted:#B6BCD0;--gold:#D4B063;--band:#070D1E;--band-ink:#F3ECD9;--band-gold:#D4B063;color-scheme:dark}
+:root{--bg:#F6F0E6;--surface:#EBE0D0;--ink:#3B2A20;--muted:#755F50;--gold:#956238;--band:#3B2A20;--band-ink:#F8F2E9;--band-gold:#D6AF7A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211914;--surface:#30231C;--ink:#F3E7D8;--muted:#C6B29D;--gold:#D8AD7C;--band:#130F0C;--band-ink:#F3E7D8;--band-gold:#D8AD7C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#211914;--surface:#30231C;--ink:#F3E7D8;--muted:#C6B29D;--gold:#D8AD7C;--band:#130F0C;--band-ink:#F3E7D8;--band-gold:#D8AD7C;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.85;font-size:1.05rem}
@@ -118,12 +118,12 @@ html[dir=rtl] #bar{transform-origin:right;left:auto;right:0}
 .photo[data-f="5"]::before{content:none}
 .photo[data-f="5"] img{-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent);mask-image:linear-gradient(to bottom,#000 68%,transparent)}
 .photo[data-f="5"]::after{content:"";position:absolute;inset-inline:30%;bottom:-.3rem;height:2px;background:var(--gold)}
-.photo[data-f="6"]::before{inset:-1.4rem -1.4rem 1.4rem 1.4rem;opacity:.6;border-radius:.9rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23B8923A' stroke-width='1'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/svg%3E")}
+.photo[data-f="6"]::before{inset:-1.4rem -1.4rem 1.4rem 1.4rem;opacity:.6;border-radius:.9rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23A97548' stroke-width='1'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/svg%3E")}
 .photo[data-f="6"] img{border-radius:.9rem}
 .photo[data-f="7"]{padding:.7rem;background:var(--surface);border:1px solid var(--gold);border-radius:.4rem}
 .photo[data-f="7"]::before{content:none}
 .photo[data-f="7"] img{border-radius:.2rem}
-.photo[data-f="8"]{width:min(100%,13rem);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 30px rgba(20,33,61,.25)}
+.photo[data-f="8"]{width:min(100%,13rem);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 30px rgba(38,26,18,.25)}
 .photo[data-f="8"]::before{content:none}
 .photo[data-f="8"] img{border-radius:50%;object-position:50% 14%}
 .photo[data-f="9"] img,.photo[data-f="9"]::before,.photo[data-f="9"]::after{clip-path:polygon(50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 18%)}
@@ -159,12 +159,12 @@ body{overflow-x:clip}
 .photo{translate:none}
 #projects .plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.6rem}
 #projects .plain li{padding:0;border:0}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(20,33,61,.10)}.featured-project .shot{aspect-ratio:2.1/1;background:linear-gradient(135deg,var(--band),#26365C);color:var(--band-ink);font-weight:700;letter-spacing:.12em}.featured-project .shot img,.gym-project .shot img,.coworking-project .shot img{object-position:center top}.gym-project .shot,.coworking-project .shot{aspect-ratio:2.1/1}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(38,26,18,.10)}.featured-project .shot{aspect-ratio:2.1/1;background:linear-gradient(135deg,var(--band),color-mix(in srgb,var(--gold) 52%,var(--band)));color:var(--band-ink);font-weight:700;letter-spacing:.12em}.featured-project .shot img,.gym-project .shot img,.coworking-project .shot img{object-position:center top}.gym-project .shot,.coworking-project .shot{aspect-ratio:2.1/1}
 .card{background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:.7rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
 #projects .plain li.card{padding:1.15rem;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
 #projects .plain li.card:hover{border-color:var(--gold)}
 html .card.proj{transition:translate .3s,box-shadow .3s,border-color .3s}
-.card:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 14px 30px rgba(20,33,61,.18)}
+.card:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 14px 30px rgba(38,26,18,.18)}
 .card::after{display:none}
 html[dir] .card:hover h3{translate:none}
 .card h3{font-size:1.35rem}
