@@ -33,7 +33,6 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .tools button{font:inherit;font-size:.9rem;background:none;color:var(--iv);border:1px solid rgba(247,241,227,.4);border-radius:2rem;padding:.15rem .9rem;cursor:pointer;transition:background .2s,color .2s}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
 .stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
-.beam{position:absolute;left:0;top:0;width:2400px;height:2400px;pointer-events:none;background:conic-gradient(from -30deg,transparent 0,rgba(224,174,92,.08) 10deg,rgba(224,174,92,.32) 30deg,rgba(224,174,92,.08) 50deg,transparent 60deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);will-change:transform}
 .light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
 :root[data-theme=light] .light-reveal{visibility:hidden}
 .hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
@@ -119,9 +118,9 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
 
-<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-soft"><feGaussianBlur stdDeviation="32"/></filter><mask id="beam-aperture" maskUnits="userSpaceOnUse" x="0" y="0"><rect id="mask-base" width="100%" height="100%" fill="white"/><path id="beam-cut" fill="black" filter="url(#beam-soft)"/></mask><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".03"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".20"/></linearGradient></defs><rect id="beam-shadow" width="100%" height="100%" fill="#070504" fill-opacity=".86" mask="url(#beam-aperture)"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".72"/></svg>
+<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-soft" x="-40%" y="-35%" width="180%" height="170%"><feGaussianBlur stdDeviation="42"/></filter><filter id="beam-haze-soft" x="-55%" y="-50%" width="210%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><mask id="beam-aperture" maskUnits="userSpaceOnUse" x="0" y="0"><rect id="mask-base" width="100%" height="100%" fill="white"/><path id="beam-cut" fill="black" filter="url(#beam-soft)"/></mask><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8BC" stop-opacity=".01"/><stop offset=".55" stop-color="#F4C77D" stop-opacity=".10"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".18"/></linearGradient><linearGradient id="beam-core-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D9" stop-opacity=".01"/><stop offset="1" stop-color="#FFE4AD" stop-opacity=".30"/></linearGradient></defs><rect id="beam-shadow" width="100%" height="100%" fill="#070504" fill-opacity=".78" mask="url(#beam-aperture)"/><path id="beam-haze" fill="url(#beam-warm)" filter="url(#beam-haze-soft)" opacity=".46"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".78"/><path id="beam-core" fill="url(#beam-core-color)" opacity=".55"/></svg>
 
-<div class="stage" id="top"><div class="beam" aria-hidden="true"></div>
+<div class="stage" id="top">
 <div class="wrap hero">
 <div>
 <div class="name" data-ar="منار باسم أبو العطا" data-en="Manar Basim Abu Alatta">منار باسم أبو العطا</div>
@@ -209,10 +208,11 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 (function(){
 var d=document,r=d.documentElement,$=function(s){return d.querySelector(s)},A=function(s){return [].slice.call(d.querySelectorAll(s))},
 rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ar=false,lb=$('#lang'),
-st=$('.stage'),bm=$('.beam'),mk=$('.logo svg'),svg=$('#light-reveal'),cut=$('#beam-cut'),glow=$('#beam-glow'),ox=0,oy=0,cur=180,vis=true;
+mk=$('.logo svg'),svg=$('#light-reveal'),cut=$('#beam-cut'),glow=$('#beam-glow'),haze=$('#beam-haze'),core=$('#beam-core'),cur=180;
 function point(theta,sx,sy,w,h){var dx=Math.sin(theta),dy=Math.cos(theta),ts=[];if(dx>0)ts.push((w-sx)/dx);else if(dx<0)ts.push(-sx/dx);if(dy>0)ts.push((h-sy)/dy);else if(dy<0)ts.push(-sy/dy);var t=Math.min.apply(null,ts.filter(function(v){return v>=0;}));return [sx+dx*t,sy+dy*t];}
-function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),sx=box.left+box.width/2,sy=box.top+box.height*.18,ang=(a-180)*Math.PI/180,half=27*Math.PI/180,e1=point(ang-half,sx,sy,w,h),e2=point(ang+half,sx,sy,w,h),d='M '+sx+' '+sy+' L '+e1[0]+' '+e1[1]+' L '+e2[0]+' '+e2[1]+' Z';svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('#mask-base').setAttribute('width',w);svg.querySelector('#mask-base').setAttribute('height',h);cut.setAttribute('d',d);glow.setAttribute('d',d);}
-function place(){var m=mk.getBoundingClientRect();ox=m.left+m.width/2-st.getBoundingClientRect().left;oy=-$('header').offsetHeight/2;pose(cur);}
+function cone(ang,half,sx,sy,w,h){var e1=point(ang-half,sx,sy,w,h),e2=point(ang+half,sx,sy,w,h);return 'M '+sx+' '+sy+' L '+e1[0]+' '+e1[1]+' L '+e2[0]+' '+e2[1]+' Z';}
+function pose(a){var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),sx=box.left+box.width/2,sy=box.top+box.height*.18,ang=(a-180)*Math.PI/180;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('#mask-base').setAttribute('width',w);svg.querySelector('#mask-base').setAttribute('height',h);cut.setAttribute('d',cone(ang,28*Math.PI/180,sx,sy,w,h));glow.setAttribute('d',cone(ang,28*Math.PI/180,sx,sy,w,h));haze.setAttribute('d',cone(ang,39*Math.PI/180,sx,sy,w,h));core.setAttribute('d',cone(ang,9*Math.PI/180,sx,sy,w,h));}
+function place(){pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
 A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});place();sc();}
@@ -232,8 +232,7 @@ addEventListener('scroll',sc,{passive:true});addEventListener('resize',function(
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
 place();sc();
 if(rm){cur=165;place();}else{
-new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(st);
-(function f(t){if(vis){var a=180+52*Math.sin(t/1500);cur+=(a-cur)*.1;pose(cur.toFixed(2));}requestAnimationFrame(f);})(0);
+(function f(t){var a=180+52*Math.sin(t/1850);cur+=(a-cur)*.055;pose(cur.toFixed(2));requestAnimationFrame(f);})(0);
 var ph=$('.photo');
 if(matchMedia('(pointer:fine)').matches){ph.addEventListener('mousemove',function(e){var b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)';});ph.addEventListener('mouseleave',function(){ph.style.transform='';});}}
 lang();
