@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منار باسم أبو العطا | Manar Basim Abu Alatta</title>
 <meta name="description" content="منار باسم أبو العطا، مطوّرة ويب متكاملة من غزة. أُنير الطريق من الفكرة إلى المنتج.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer">
+<meta property="og:description" content="From idea to product. Full-Stack Web Developer from Gaza, Palestine.">
+<meta property="og:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Manar Basim Abu Alatta — Full-Stack Web Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer">
+<meta name="twitter:description" content="From idea to product. Full-Stack Web Developer from Gaza, Palestine.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Crect width='32' height='40' fill='%232E1F16'/%3E%3Cpath d='M10 38l3.5-24h5L22 38z' fill='%23F7F1E3'/%3E%3Crect x='13' y='8' width='6' height='6' fill='%23E0AE5C'/%3E%3Cpath d='M11 8l5-6 5 6z' fill='%23F7F1E3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;600&family=Fraunces:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
@@ -92,6 +103,8 @@ ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
 .card.big{grid-column:1/-1}
 .card h3{font-size:1.3rem;line-height:1.5}
 .card p{color:var(--mu)}
+.card .role-note{padding-top:.55rem;border-top:1px solid var(--ln);font-size:.94rem}
+.role-note strong{color:var(--gold)}
 .preview-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:.15rem;padding:.5rem .9rem;border:1px solid var(--lamp);border-radius:.35rem;color:var(--lamp);font-size:.92rem;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .preview-link:hover{background:var(--lamp);color:var(--n);transform:translateY(-2px)}
 .shot{position:relative;aspect-ratio:2.1/1;border-radius:.3rem;overflow:hidden;background:var(--n2);direction:ltr}
@@ -105,14 +118,19 @@ ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
 .contact{background:var(--n);color:var(--iv);text-align:center;border:0;position:relative;overflow:hidden}
 .contact h2{color:var(--lamp)}
 .contact::before{content:"";position:absolute;width:30rem;height:30rem;inset-inline-end:-8rem;top:-12rem;border-radius:50%;background:radial-gradient(circle,rgba(224,174,92,.22),transparent 65%);pointer-events:none}
-.form{position:relative;max-width:46rem;margin:2.2rem auto 0;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;text-align:start;background:var(--n2);border:1px solid rgba(224,174,92,.3);border-radius:.6rem}
+.form{position:relative;max-width:46rem;margin:2.2rem auto 0;padding:clamp(1.1rem,4vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;text-align:start;background:var(--n2);border:1px solid rgba(224,174,92,.3);border-radius:1rem;box-shadow:0 1.2rem 3rem rgba(0,0,0,.18)}
 .form label{display:grid;gap:.4rem;font-size:.9rem;font-weight:500}
 .form .w,.form button{grid-column:1/-1}
-.form input,.form textarea{width:100%;font:inherit;color:var(--iv);background:var(--n);border:1px solid rgba(247,241,227,.2);border-radius:.4rem;padding:.75rem 1rem}
+.form input,.form textarea{width:100%;font:inherit;color:var(--iv);background:var(--n);border:1px solid rgba(247,241,227,.24);border-radius:.6rem;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
 .form textarea{min-height:8rem;resize:vertical}
-.form input:focus-visible,.form textarea:focus-visible{border-color:var(--lamp);outline-offset:0}
+.form input:focus-visible,.form textarea:focus-visible{border-color:var(--lamp);box-shadow:0 0 0 3px rgba(224,174,92,.18);outline:0}
 .form button{justify-self:start;font:inherit;font-weight:600;color:var(--n);background:var(--lamp);border:0;border-radius:.4rem;padding:.75rem 1.6rem;cursor:pointer;transition:translate .2s}
 .form button:hover{translate:0 -2px}
+.form button:disabled{opacity:.7;cursor:wait;translate:none}
+.form-status{grid-column:1/-1;padding:.75rem 1rem;border:1px solid;border-radius:.6rem;font-size:.95rem;line-height:1.5}
+.form-status[hidden]{display:none}
+.form-status[data-state=success]{color:#bce6c9;background:rgba(52,130,78,.15);border-color:rgba(112,190,133,.45)}
+.form-status[data-state=error]{color:#ffd0c8;background:rgba(181,68,52,.15);border-color:rgba(222,118,100,.5)}
 .social{position:relative;display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
 .social a{width:2.8rem;height:2.8rem;display:grid;place-items:center;text-decoration:none;border:1px solid rgba(247,241,227,.3);border-radius:50%;transition:translate .2s,color .2s,border-color .2s}
 .social a:hover{translate:0 -2px;color:var(--lamp);border-color:var(--lamp)}
@@ -189,13 +207,16 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <article class="card big"><div class="shot"><img src="assets/manara-library.png" alt="منصة منارة للمكتبة الرقمية"></div>
 <h3 data-ar="منارة | منصة لإدارة الكتب واستعارتها رقميًا" data-en="Manara | Digital Book and Borrowing Management Platform">منارة | منصة لإدارة الكتب واستعارتها رقميًا</h3>
 <p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p>
+<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تحليل الاحتياجات وتصميم وتطوير المنصة." data-en="Requirements analysis, platform design, and development.">تحليل الاحتياجات وتصميم وتطوير المنصة.</span></p>
 <a class="preview-link" href="http://manarbasim.byethost10.com/home.php?i=1" target="_blank" rel="noopener noreferrer" data-ar="معاينة المشروع ↗" data-en="Live preview ↗">معاينة المشروع ↗</a></article>
 <article class="card"><div class="shot"><img src="assets/coworking-saas.png" alt="واجهة ديوان لإدارة مساحات العمل"></div>
 <h3 data-ar="ديوان | نظام SaaS لإدارة مساحات العمل" data-en="Diwan | Coworking Space Management SaaS">ديوان | نظام SaaS لإدارة مساحات العمل</h3>
-<p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p></article>
+<p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p>
+<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير تجربة إدارة وحجز مساحات العمل." data-en="Designing and developing the workspace management and booking experience.">تصميم وتطوير تجربة إدارة وحجز مساحات العمل.</span></p></article>
 <article class="card"><div class="shot"><img src="assets/gym-system.png" alt="نظام إدارة نادي مراس الرياضي"></div>
 <h3 data-ar="مراس | نظام لإدارة صالة رياضية" data-en="Miras | Gym Management System">مراس | نظام لإدارة صالة رياضية</h3>
-<p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p></article>
+<p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p>
+<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير واجهات وتجربة إدارة النادي." data-en="Designing and developing the club management interface and experience.">تصميم وتطوير واجهات وتجربة إدارة النادي.</span></p></article>
 </div>
 </div></section>
 
@@ -223,7 +244,8 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <label for="e"><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span><input id="e" type="text" inputmode="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required data-arp="بريدك الإلكتروني" data-enp="you@example.com" placeholder="بريدك الإلكتروني"></label>
 <label class="w" for="s"><span data-ar="الموضوع" data-en="Subject">الموضوع</span><input id="s" type="text" name="subject" required data-arp="كيف يمكنني مساعدتك؟" data-enp="How can I help?" placeholder="كيف يمكنني مساعدتك؟"></label>
 <label class="w" for="m"><span data-ar="الرسالة" data-en="Message">الرسالة</span><textarea id="m" name="message" required data-arp="اكتب رسالتك هنا" data-enp="Write your message here" placeholder="اكتب رسالتك هنا"></textarea></label>
-<button type="submit" data-ar="إرسال الرسالة" data-en="Send message">إرسال الرسالة</button>
+<button type="submit" data-ar="إرسال الرسالة" data-en="Send message" data-send-ar="جارٍ الإرسال…" data-send-en="Sending…">إرسال الرسالة</button>
+<p class="form-status w" id="form-status" role="status" aria-live="polite" hidden></p>
 </form>
 <div class="social">
 <a class="mail" href="mailto:manarbasim.2000@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 5.5h16.4A1.8 1.8 0 0 1 22 7.3v9.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 16.7V7.3a1.8 1.8 0 0 1 1.8-1.8Zm.1 2 8.1 6.1 8.1-6.1H3.9Zm16.1 9V9.5l-7.4 5.6a1 1 0 0 1-1.2 0L4 9.5v7h16Z"/></svg><span>manarbasim.2000@gmail.com</span></a>
@@ -245,9 +267,12 @@ function pose(a){var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),s
 function place(){pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
-A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});setLamp();setMenuState(nav.classList.contains('open'));place();sc();}
+A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});setLamp();setMenuState(nav.classList.contains('open'));contactMessage();place();sc();}
 lb.onclick=function(){ar=!ar;lang();};
 var menu=$('#menu-toggle'),nav=$('#main-nav');
+var contactForm=$('.form'),contactStatus=$('#form-status'),submitButton=contactForm.querySelector('button[type="submit"]'),contactState='';
+function contactMessage(){var messages={sending:['جارٍ إرسال رسالتك…','Sending your message…'],success:['وصلت رسالتك بنجاح. شكراً لتواصلك!','Your message was sent successfully. Thanks for reaching out!'],error:['تعذّر إرسال الرسالة الآن. تحققي من اتصال الإنترنت وحاولي مجدداً.','Your message could not be sent. Check your connection and try again.']};if(!contactState){contactStatus.hidden=true;return;}contactStatus.hidden=false;contactStatus.dataset.state=contactState;contactStatus.textContent=messages[contactState][ar?0:1];submitButton.textContent=contactState==='sending'?(ar?submitButton.dataset.sendAr:submitButton.dataset.sendEn):(ar?submitButton.dataset.ar:submitButton.dataset.en);}
+contactForm.addEventListener('submit',async function(e){e.preventDefault();if(!contactForm.reportValidity())return;contactState='sending';submitButton.disabled=true;contactMessage();var fields=Object.fromEntries(new FormData(contactForm).entries());fields._replyto=fields.email;try{var response=await fetch('https://formsubmit.co/ajax/manarbasim.2000@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fields)});var result=await response.json();if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Form submission failed');contactState='success';contactForm.reset();}catch(error){contactState='error';}finally{submitButton.disabled=false;contactMessage();}});
 function setMenuState(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open?'true':'false');var label=ar?(open?'إغلاق القائمة':'فتح قائمة التنقل'):(open?'Close navigation menu':'Open navigation menu');menu.setAttribute('aria-label',label);menu.title=label;}
 menu.onclick=function(){setMenuState(menu.getAttribute('aria-expanded')!=='true');};
 nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenuState(false);});});
