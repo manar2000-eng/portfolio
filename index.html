@@ -4,249 +4,171 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منار باسم أبو العطا | Manar Basim Abu Alatta</title>
-<meta name="claude:search" content="Bilingual Arabic and English personal portfolio of a full-stack web developer and computer engineering graduate based in Gaza. Shows services, selected projects, experience and contact details. Calm, formal look in ivory, deep navy and gold. Similar to a developer resume website.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<meta name="description" content="منار باسم أبو العطا، مطوّرة ويب متكاملة من غزة. أُنير الطريق من الفكرة إلى المنتج.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Crect width='32' height='40' fill='%232E1F16'/%3E%3Cpath d='M10 38l3.5-24h5L22 38z' fill='%23F7F1E3'/%3E%3Crect x='13' y='8' width='6' height='6' fill='%23E0AE5C'/%3E%3Cpath d='M11 8l5-6 5 6z' fill='%23F7F1E3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;600&family=Fraunces:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#F6F0E6;--surface:#EBE0D0;--ink:#3B2A20;--muted:#755F50;--gold:#956238;--band:#3B2A20;--band-ink:#F8F2E9;--band-gold:#D6AF7A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211914;--surface:#30231C;--ink:#F3E7D8;--muted:#C6B29D;--gold:#D8AD7C;--band:#130F0C;--band-ink:#F3E7D8;--band-gold:#D8AD7C;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#211914;--surface:#30231C;--ink:#F3E7D8;--muted:#C6B29D;--gold:#D8AD7C;--band:#130F0C;--band-ink:#F3E7D8;--band-gold:#D8AD7C;color-scheme:dark}
+:root{--n:#2E1F16;--n2:#47311F;--iv:#F7F1E3;--lamp:#E0AE5C;--bg:#F7F1E3;--sf:#EADCC6;--ink:#2E1F16;--mu:#6B5646;--gold:#8A5A2B;--ln:rgba(46,31,22,.22);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{--bg:#1A120C;--sf:#2B1D13;--ink:#EFE7D4;--mu:#CDBBA6;--gold:#E0AE5C;--ln:rgba(239,231,212,.2);color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.85;font-size:1.05rem}
-h1,h2,h3{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;font-weight:700;margin:0;line-height:1.3}
-html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{font-family:Inter,"Segoe UI",Arial,sans-serif;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.9 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
 a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 .wrap{max-width:68rem;margin-inline:auto;padding-inline:1.5rem}
-header.top{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem}
-nav{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
-nav a:hover,nav a:focus-visible{color:var(--gold)}
-button.lang{font:inherit;font-size:.9rem;background:none;color:var(--ink);border:1px solid var(--gold);border-radius:2rem;padding:.2rem 1rem;cursor:pointer}
-button.lang:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;padding-block:3rem 5rem}
-.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
-.role{color:var(--gold);font-size:1.25rem;margin:.6rem 0 1.4rem}
-.hero p{max-width:34rem;color:var(--muted);margin:0 0 2rem}
+.disp{font-family:"Aref Ruqaa",serif;font-weight:700;line-height:1.35}
+html[lang=en] .disp{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2}
+#pg{position:fixed;top:0;inset-inline:0;height:3px;background:var(--lamp);transform:scaleX(0);transform-origin:right;z-index:50}
+html[dir=ltr] #pg{transform-origin:left}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--n);color:var(--iv)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:.7rem}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:1.6rem}
+.wm{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.2;font-size:1.15em}
+.logo svg{width:1.7rem;height:2.1rem;color:var(--iv);filter:drop-shadow(0 0 7px rgba(224,174,92,.7))}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{text-decoration:none;font-size:.95rem;opacity:.78;padding-block:.2rem;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
+nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
+.tools{display:flex;gap:.5rem}
+.tools button{font:inherit;font-size:.9rem;background:none;color:var(--iv);border:1px solid rgba(247,241,227,.4);border-radius:2rem;padding:.15rem .9rem;cursor:pointer;transition:background .2s,color .2s}
+.tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
+.stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
+.beam{position:absolute;left:0;top:0;width:2400px;height:2400px;pointer-events:none;background:conic-gradient(from -14deg,transparent 0,rgba(224,174,92,.34) 14deg,transparent 28deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);will-change:transform}
+.hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
+.name{font-size:1.15rem;color:var(--lamp);font-weight:500}
+.tag{font-size:clamp(2.6rem,6.2vw,4.4rem);margin:.4rem 0 1.2rem}
+.hero p.lead{max-width:33rem;color:rgba(247,241,227,.82);margin-bottom:2rem}
 .btns{display:flex;gap:1rem;flex-wrap:wrap}
-.btn{display:inline-block;padding:.7rem 1.7rem;border-radius:.3rem;text-decoration:none;border:1px solid var(--gold)}
-.btn.main{background:var(--gold);color:#fff}
-.photo{justify-self:center;width:min(100%,19rem);aspect-ratio:3/4;border-radius:10rem 10rem .6rem .6rem;border:2px solid var(--gold);padding:.6rem}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:9.5rem 9.5rem .3rem .3rem;display:block}
-.photo{transform-style:preserve-3d}
-.photo img{transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .45s}
-.photo:hover img{transform:translateZ(14px) scale(1.055);filter:saturate(1.08) brightness(1.03)}
-section{padding-block:4rem;border-top:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
-section h2{font-size:2rem;margin-bottom:1.6rem}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.two p{margin:0 0 1rem;color:var(--muted)}
-ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{padding-block:.9rem;border-bottom:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
-.proj h3{font-size:1.5rem}
-.proj p{margin:.3rem 0 0;color:var(--muted)}
-.proj .main-tag{color:var(--gold);font-size:.9rem}
-.tags{display:flex;flex-wrap:wrap;gap:.6rem}
-.tags span{background:var(--surface);padding:.25rem 1rem;border-radius:2rem;font-size:.95rem}
-.exp strong{display:block;font-size:1.1rem}
-.exp span{color:var(--muted)}
-.contact{background:var(--band);color:var(--band-ink);border:0;text-align:center}
-.contact h2{color:var(--band-gold)}
-.contact p{margin:.5rem 0 0}
-.contact-form{max-width:46rem;margin:2.2rem auto 0;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;text-align:start;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--band) 18%,var(--surface)));border:1px solid color-mix(in srgb,var(--band-gold) 24%,transparent);border-radius:1rem;box-shadow:0 18px 42px rgba(0,0,0,.16)}
-.contact-form label{display:grid;gap:.45rem;color:var(--band-ink);font-size:.9rem;font-weight:500}
-.contact-form .wide,.contact-form button{grid-column:1/-1}
-.contact-form input,.contact-form textarea{width:100%;font:inherit;color:var(--band-ink);background:color-mix(in srgb,var(--band) 82%,var(--surface));border:1px solid color-mix(in srgb,var(--band-ink) 14%,transparent);border-radius:.6rem;padding:.8rem 1rem;transition:border-color .2s,box-shadow .2s}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--muted);opacity:.8}
-.contact-form textarea{min-height:8.5rem;resize:vertical}
-.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:0;border-color:var(--band-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--band-gold) 22%,transparent)}
-.contact-form button{justify-self:start;font:inherit;font-weight:600;color:var(--band);background:var(--band-gold);border:0;border-radius:.6rem;padding:.75rem 1.5rem;cursor:pointer;transition:translate .2s,background .2s}
-.contact-form button:hover{translate:0 -2px;background:var(--gold);color:var(--bg)}
-.contact-form{background:var(--surface);border-color:color-mix(in srgb,var(--gold) 35%,transparent)}
-.contact-form label{color:var(--ink)}
-.contact-form input,.contact-form textarea{color:var(--ink);background:var(--bg);border-color:color-mix(in srgb,var(--gold) 35%,transparent)}
-footer{background:var(--band);color:var(--band-ink);text-align:center;padding:1.2rem;font-size:.85rem;opacity:.9}
-header.top{display:block;padding-block:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
-.bar{display:flex;justify-content:space-between;align-items:center;padding-block:.9rem}
-.tools{display:flex;gap:.6rem}
-nav a{position:relative;padding-block:.2rem}
-nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .35s}
-nav a:hover::after,nav a.active::after{transform:scaleX(1)}
-nav a.active{color:var(--gold)}
-button.lang{transition:background .25s,color .25s}
-button.lang:hover{background:var(--gold);color:var(--bg)}
-.btn{transition:transform .25s,background .25s,color .25s}
+.btn{display:inline-block;padding:.7rem 1.7rem;border-radius:.3rem;text-decoration:none;border:1px solid var(--lamp);transition:transform .25s,background .25s,color .25s}
 .btn:hover{transform:translateY(-3px)}
-.btn.main{background:var(--band);color:var(--band-ink);border-color:var(--band-gold)}
-.btn.main:hover{background:var(--gold);color:var(--bg)}
-.rotator{min-height:1.9rem;color:var(--muted);margin:-.8rem 0 1.4rem;transition:opacity .4s,transform .4s}
-.photo{position:relative}
-.photo::before{content:"";position:absolute;inset:-1.1rem;border:1px dashed var(--gold);border-radius:10.5rem 10.5rem 1rem 1rem;opacity:.5;pointer-events:none}
-.proj{position:relative}
-.proj::after{content:"";position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:var(--gold);transition:width .5s}
-.proj:hover::after{width:100%}
-.proj h3{transition:translate .3s}
-.proj:hover h3{translate:.6rem 0}
-html[dir=rtl] .proj:hover h3{translate:-.6rem 0}
-.tags span{transition:translate .25s,background .25s,color .25s}
-.tags span:hover{translate:0 -3px;background:var(--gold);color:var(--bg)}
-#bar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;z-index:30}
-html[dir=rtl] #bar{transform-origin:right;left:auto;right:0}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes breathe{50%{transform:scale(1.035);opacity:.8}}
+.btn.main{background:var(--lamp);color:var(--n);font-weight:600}
+.btn.alt{color:var(--iv)}.btn.alt:hover{background:rgba(224,174,92,.15)}
+.photo{position:relative;isolation:isolate;justify-self:center;width:min(100%,19rem);aspect-ratio:3/4;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:.4rem;display:block}
+.photo::before,.photo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--lamp);border-radius:.4rem}
+.photo::before{rotate:-5deg}
+.photo::after{z-index:-1;background:var(--n2);rotate:4deg}
+section{padding-block:5rem;border-top:1px solid var(--ln)}
+section h2{font-size:2.1rem;margin-bottom:1.6rem}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem}
+.two p{color:var(--mu);margin-bottom:1rem}
+.way{list-style:none;margin:2rem 0 0;padding:0;position:relative}
+.way::before{content:"";position:absolute;inset-block:.7rem;inset-inline-start:.45rem;width:1px;background:linear-gradient(var(--gold),transparent)}
+.way li{position:relative;padding-inline-start:2rem;padding-bottom:1.1rem}
+.way li::before{content:"";position:absolute;inset-inline-start:0;top:.62rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.way b{display:block;color:var(--ink);font-weight:600}
+.way span{color:var(--mu)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:.5rem;padding:1.1rem;display:flex;flex-direction:column;gap:.8rem;transition:translate .3s,border-color .3s}
+.card:hover{translate:0 -5px;border-color:var(--gold)}
+.card.big{grid-column:1/-1}
+.card h3{font-size:1.3rem;line-height:1.5}
+.card p{color:var(--mu)}
+.shot{position:relative;aspect-ratio:2.1/1;border-radius:.3rem;overflow:hidden;background:var(--n2);direction:ltr}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(224,174,92,.35) 50%,transparent 65%);transform:translateX(-110%);transition:transform .8s}
+.card:hover .shot::after{transform:translateX(110%)}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem}
+.tags span{background:var(--sf);border:1px solid var(--ln);padding:.2rem 1rem;border-radius:2rem;font-size:.95rem;transition:background .2s,color .2s}
+.tags span:hover{background:var(--gold);color:var(--bg)}
+.exp strong{display:block}.exp span{color:var(--mu)}
+.contact{background:var(--n);color:var(--iv);text-align:center;border:0;position:relative;overflow:hidden}
+.contact h2{color:var(--lamp)}
+.contact::before{content:"";position:absolute;width:30rem;height:30rem;inset-inline-end:-8rem;top:-12rem;border-radius:50%;background:radial-gradient(circle,rgba(224,174,92,.22),transparent 65%);pointer-events:none}
+.form{position:relative;max-width:46rem;margin:2.2rem auto 0;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;text-align:start;background:var(--n2);border:1px solid rgba(224,174,92,.3);border-radius:.6rem}
+.form label{display:grid;gap:.4rem;font-size:.9rem;font-weight:500}
+.form .w,.form button{grid-column:1/-1}
+.form input,.form textarea{width:100%;font:inherit;color:var(--iv);background:var(--n);border:1px solid rgba(247,241,227,.2);border-radius:.4rem;padding:.75rem 1rem}
+.form textarea{min-height:8rem;resize:vertical}
+.form input:focus-visible,.form textarea:focus-visible{border-color:var(--lamp);outline-offset:0}
+.form button{justify-self:start;font:inherit;font-weight:600;color:var(--n);background:var(--lamp);border:0;border-radius:.4rem;padding:.75rem 1.6rem;cursor:pointer;transition:translate .2s}
+.form button:hover{translate:0 -2px}
+.social{position:relative;display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem}
+.social a{width:2.8rem;height:2.8rem;display:grid;place-items:center;text-decoration:none;border:1px solid rgba(247,241,227,.3);border-radius:50%;transition:translate .2s,color .2s,border-color .2s}
+.social a:hover{translate:0 -2px;color:var(--lamp);border-color:var(--lamp)}
+.social svg{width:1.15rem;height:1.15rem;fill:currentColor}
+.social a.mail{width:auto;padding-inline:1rem;gap:.55rem;display:inline-flex;align-items:center;border-radius:2rem;color:var(--lamp);direction:ltr}
+footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding:1.2rem;font-size:.85rem;border-top:1px solid rgba(247,241,227,.12)}
 @media (prefers-reduced-motion:no-preference){
 .hero>div:first-child>*{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
-.hero>div:first-child>:nth-child(2){animation-delay:.12s}
-.hero>div:first-child>:nth-child(3){animation-delay:.24s}
-.hero>div:first-child>:nth-child(4){animation-delay:.36s}
-.hero>div:first-child>:nth-child(5){animation-delay:.48s}
+.hero>div:first-child>:nth-child(2){animation-delay:.12s}.hero>div:first-child>:nth-child(3){animation-delay:.24s}.hero>div:first-child>:nth-child(4){animation-delay:.36s}
 .photo{animation:up 1.1s .3s cubic-bezier(.2,.7,.2,1) backwards}
-.photo::before{animation:breathe 6s ease-in-out infinite}
-.rv{opacity:0;transform:translateY(16px)}
-.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}}
-.photo[data-f]{isolation:isolate;border:0;padding:0;border-radius:0}
-.photo[data-f] img{border-radius:0}
-.photo[data-f]::before{inset:0;border:0;opacity:1;animation:none;z-index:-1;border-radius:0}
-.photo[data-f="1"],.photo[data-f="1"] img,.photo[data-f="1"]::before{border-radius:.9rem}
-.photo[data-f="1"]::before{border:2px solid var(--gold);translate:1.1rem 1.1rem}
-.photo[data-f="2"]{aspect-ratio:1}
-.photo[data-f="2"],.photo[data-f="2"] img{border-radius:50%}
-.photo[data-f="2"] img{object-position:50% 14%}
-.photo[data-f="2"]::before{inset:-.8rem;border:1.5px solid var(--gold);border-radius:50%}
-.photo[data-f="3"]::before{--g:linear-gradient(var(--gold),var(--gold));inset:-1rem;background:var(--g) 0 0/2.2rem 2px no-repeat,var(--g) 0 0/2px 2.2rem no-repeat,var(--g) 100% 0/2.2rem 2px no-repeat,var(--g) 100% 0/2px 2.2rem no-repeat,var(--g) 0 100%/2.2rem 2px no-repeat,var(--g) 0 100%/2px 2.2rem no-repeat,var(--g) 100% 100%/2.2rem 2px no-repeat,var(--g) 100% 100%/2px 2.2rem no-repeat}
-.photo[data-f="4"]::before{inset:-1.6rem 1.6rem 1.6rem -1.6rem;background:var(--band);border:1px solid var(--band-gold)}
-.photo[data-f="4"] img{border-radius:.3rem}
-.photo[data-f="5"]::before{content:none}
-.photo[data-f="5"] img{-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent);mask-image:linear-gradient(to bottom,#000 68%,transparent)}
-.photo[data-f="5"]::after{content:"";position:absolute;inset-inline:30%;bottom:-.3rem;height:2px;background:var(--gold)}
-.photo[data-f="6"]::before{inset:-1.4rem -1.4rem 1.4rem 1.4rem;opacity:.6;border-radius:.9rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23A97548' stroke-width='1'%3E%3Crect x='10' y='10' width='28' height='28'/%3E%3Crect x='10' y='10' width='28' height='28' transform='rotate(45 24 24)'/%3E%3C/svg%3E")}
-.photo[data-f="6"] img{border-radius:.9rem}
-.photo[data-f="7"]{padding:.7rem;background:var(--surface);border:1px solid var(--gold);border-radius:.4rem}
-.photo[data-f="7"]::before{content:none}
-.photo[data-f="7"] img{border-radius:.2rem}
-.photo[data-f="8"]{width:min(100%,13rem);aspect-ratio:1;border-radius:50%;box-shadow:0 10px 30px rgba(38,26,18,.25)}
-.photo[data-f="8"]::before{content:none}
-.photo[data-f="8"] img{border-radius:50%;object-position:50% 14%}
-.photo[data-f="9"] img,.photo[data-f="9"]::before,.photo[data-f="9"]::after{clip-path:polygon(50% 0,100% 18%,100% 82%,50% 100%,0 82%,0 18%)}
-.photo[data-f="10"] img,.photo[data-f="10"]::before,.photo[data-f="10"]::after{clip-path:polygon(50% 0,72% 6%,90% 18%,100% 34%,100% 100%,0 100%,0 34%,10% 18%,28% 6%)}
-.photo[data-f="9"]::before,.photo[data-f="10"]::before{inset:-5px;background:var(--gold)}
-.photo[data-f="9"]::after,.photo[data-f="10"]::after{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--bg)}
-.photo[data-f="11"] img{border-radius:58% 42% 55% 45%/48% 52% 48% 52%}
-.photo[data-f="11"]::before{inset:-.7rem;border:1.5px solid var(--gold);border-radius:42% 58% 45% 55%/52% 48% 52% 48%}
-.photo[data-f="12"] img{border-radius:.4rem}
-.photo[data-f="12"]::before{border:1.5px solid var(--gold);border-radius:.4rem;rotate:-5deg}
-.photo[data-f="12"]::after{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--gold);border-radius:.4rem;background:var(--surface);rotate:4deg}
-.bar{transition:padding .3s}
-header.top{transition:box-shadow .3s}
-header.top.sc .bar{padding-block:.4rem}
-header.top.sc{box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 45%,transparent)}
-section h2::after{content:"";display:block;height:2px;width:0;background:var(--gold);margin-top:.6rem;transition:width .9s .35s}
-section h2.in::after{width:3.2rem}
-.contact h2::after{background:var(--band-gold);margin-inline:auto}
-.tx *,.tx *::before,.tx *::after{transition:background-color .6s,color .6s,border-color .6s!important}
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-old(root){z-index:1}
-::view-transition-new(root){z-index:2}
-.proj.rv{transform:translateX(26px)}
-html[dir=ltr] .proj.rv{transform:translateX(-26px)}
-html[dir] .proj.rv.in{transform:none}
-@media (prefers-reduced-motion:no-preference){
-.hero>div:first-child{translate:0 calc(var(--s,0)*-28px);opacity:calc(1 - var(--s,0)*.55)}
-.photo{translate:0 calc(var(--s,0)*36px)}
-.photo[data-f="12"]::before{rotate:calc(-5deg - var(--s,0)*9deg)}
-.photo[data-f="12"]::after{rotate:calc(4deg + var(--s,0)*9deg)}}
-body{overflow-x:clip}
-.hero>div:first-child{translate:none;opacity:1}
-.photo{translate:none}
-#projects .plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.6rem}
-#projects .plain li{padding:0;border:0}
-.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}.featured-project{border-color:var(--gold);box-shadow:0 8px 24px rgba(38,26,18,.10)}.featured-project .shot{aspect-ratio:2.1/1;background:linear-gradient(135deg,var(--band),color-mix(in srgb,var(--gold) 52%,var(--band)));color:var(--band-ink);font-weight:700;letter-spacing:.12em}.featured-project .shot img,.gym-project .shot img,.coworking-project .shot img{object-position:center top}.gym-project .shot,.coworking-project .shot{aspect-ratio:2.1/1}
-.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:.7rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
-#projects .plain li.card{padding:1.15rem;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
-#projects .plain li.card:hover{border-color:var(--gold)}
-html .card.proj{transition:translate .3s,box-shadow .3s,border-color .3s}
-.card:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 14px 30px rgba(38,26,18,.18)}
-.card::after{display:none}
-html[dir] .card:hover h3{translate:none}
-.card h3{font-size:1.35rem}
-.card p{margin:0}
-.shot{aspect-ratio:16/10;border-radius:.4rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:.9rem;direction:ltr}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot i{position:absolute;top:.55rem;width:.45rem;height:.45rem;border-radius:50%;background:var(--gold);opacity:.6}
-.shot i:nth-child(1){left:.6rem}.shot i:nth-child(2){left:1.3rem}.shot i:nth-child(3){left:2rem}
-.social{display:flex;gap:.65rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
-.social a{width:2.8rem;height:2.8rem;display:grid;place-items:center;color:var(--band-ink);text-decoration:none;border:1px solid color-mix(in srgb,var(--band-ink) 24%,transparent);border-radius:50%;transition:translate .2s,color .2s,border-color .2s,background .2s}
-.social a svg{width:1.15rem;height:1.15rem;display:block;fill:currentColor}
-.social a.mail{width:auto;height:2.8rem;display:inline-flex;gap:.55rem;padding-inline:1rem;border-radius:999px;color:var(--band-gold);direction:ltr;unicode-bidi:isolate}
-.social a:hover,.social a:focus-visible{translate:0 -2px;color:var(--band-gold);border-color:var(--band-gold);background:color-mix(in srgb,var(--band-gold) 9%,transparent);outline-offset:3px}
-@media (max-width:600px){.contact-form{grid-template-columns:1fr;padding:1.1rem}.contact-form .wide,.contact-form button{grid-column:auto}}
-.fp{position:fixed;inset-inline-start:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:.4rem;align-items:center;background:var(--band);color:var(--band-ink);padding:.4rem .6rem;border-radius:2rem;font-size:.85rem;box-shadow:0 4px 18px rgba(0,0,0,.25)}
-.fp button{font:inherit;background:none;color:inherit;border:1px solid var(--band-gold);border-radius:2rem;padding:.1rem .8rem;cursor:pointer}
-.fp button[aria-pressed=true]{background:var(--band-gold);color:var(--band)}
-@media (max-width:780px){.hero,.two{grid-template-columns:1fr}.photo{order:-1}nav a.hide{display:none}.hero{padding-top:1rem}}
+.js .scene{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .8s,transform .8s}
+.js .scene.in{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:780px){.hero,.two,.grid,.form{grid-template-columns:1fr}.photo{order:-1}.card.big,.form .w,.form button{grid-column:auto}nav a.hide{display:none}.hero{padding-block:2rem 4rem}nav{gap:1rem}.logo span{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap bar">
+<div id="pg"></div>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Manar">
+<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M10 38l3.5-24h5L22 38z" fill="currentColor"/><rect x="13" y="8" width="6" height="6" fill="#E0AE5C"/><path d="M11 8l5-6 5 6z" fill="currentColor"/><path d="M3 11h7M22 11h7" stroke="#E0AE5C" stroke-width="1.6" stroke-linecap="round"/></svg>
+<span class="wm" data-ar="منار" data-en="Manar">منار</span></a>
 <nav>
 <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
 <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
 <a class="hide" href="#experience" data-ar="الخبرة" data-en="Experience">الخبرة</a>
 <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
 </nav>
-<button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+<div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
-<div class="wrap">
-<div class="hero">
+
+<div class="stage" id="top"><div class="beam" aria-hidden="true"></div>
+<div class="wrap hero">
 <div>
-<h1 data-ar="منار باسم أبو العطا" data-en="Manar Basim Abu Alatta">منار باسم أبو العطا</h1>
-<div class="role" data-ar="مطوّرة ويب متكاملة (Full-Stack)" data-en="Full-Stack Web Developer">مطوّرة ويب متكاملة (Full-Stack)</div>
-<div class="rotator" id="rot"></div>
-<p data-ar="أبني مواقع وتطبيقات ويب وأنظمة مخصصة، بدءاً من فهم المشكلة وحتى تسليم منتج رقمي متكامل. خريجة هندسة الحاسوب من غزة، فلسطين." data-en="I build websites, web applications and custom systems, from understanding the problem to delivering a complete digital product. Computer engineering graduate based in Gaza, Palestine.">أبني مواقع وتطبيقات ويب وأنظمة مخصصة، بدءاً من فهم المشكلة وحتى تسليم منتج رقمي متكامل. خريجة هندسة الحاسوب من غزة، فلسطين.</p>
-<div class="btns">
-<a class="btn main" href="#contact" data-ar="تواصل معي" data-en="Get in touch">تواصل معي</a>
-<a class="btn" href="#projects" data-ar="شاهد أعمالي" data-en="View my work">شاهد أعمالي</a>
-</div>
+<div class="name" data-ar="منار باسم أبو العطا" data-en="Manar Basim Abu Alatta">منار باسم أبو العطا</div>
+<h1 class="tag disp" data-ar="أُنير الطريق من الفكرة إلى المنتج" data-en="I light the way from idea to product">أُنير الطريق من الفكرة إلى المنتج</h1>
+<p class="lead" data-ar="مطوّرة ويب متكاملة (Full-Stack) من غزة، فلسطين. أبني مواقع وتطبيقات وأنظمة مخصصة، من فهم الفكرة حتى تسليم منتج رقمي متكامل." data-en="Full-Stack Web Developer from Gaza, Palestine. I build websites, applications and custom systems, from understanding the idea to delivering a complete digital product.">مطوّرة ويب متكاملة (Full-Stack) من غزة، فلسطين. أبني مواقع وتطبيقات وأنظمة مخصصة، من فهم الفكرة حتى تسليم منتج رقمي متكامل.</p>
+<div class="btns"><a class="btn main" href="#contact" data-ar="تواصل معي" data-en="Get in touch">تواصل معي</a><a class="btn alt" href="#projects" data-ar="شاهد أعمالي" data-en="View my work">شاهد أعمالي</a></div>
 </div>
 <div class="photo"><img src="assets/manar-profile.jpeg" alt="Manar Basim Abu Alatta"></div>
-</div>
-</div>
+</div></div>
 
-<section id="about"><div class="wrap two">
+<section id="about"><div class="wrap two scene">
 <div>
-<h2 data-ar="نبذة عني" data-en="About me">نبذة عني</h2>
-<p data-ar="أنا منار باسم أبو العطا، مطوّرة ويب متكاملة وخريجة هندسة الحاسوب. أجمع بين التفكير التحليلي والتنفيذ البرمجي لبناء حلول عملية تلبي احتياجات الأعمال وتحقق أهدافها." data-en="I’m Manar Basim Abu Alatta, a Full-Stack Web Developer and Computer Engineering graduate. I combine analytical thinking with practical development to build solutions that meet business needs and support real goals.">أنا منار باسم أبو العطا، مطوّرة ويب متكاملة وخريجة هندسة الحاسوب. أجمع بين التفكير التحليلي والتنفيذ البرمجي لبناء حلول عملية تلبي احتياجات الأعمال وتحقق أهدافها.</p>
-<p data-ar="أؤمن بأن التطوير البرمجي لا يقتصر على كتابة الكود، بل يبدأ بفهم المشكلة وينتهي بمنتج رقمي يقدم قيمة حقيقية." data-en="I believe software development goes beyond writing code. It starts with understanding a problem and ends with a well-crafted product that creates real value.">أؤمن بأن التطوير البرمجي لا يقتصر على كتابة الكود، بل يبدأ بفهم المشكلة وينتهي بمنتج رقمي يقدم قيمة حقيقية.</p>
+<h2 class="disp" data-ar="اسمٌ يدلّ الطريق" data-en="A name that shows the way">اسمٌ يدلّ الطريق</h2>
+<p data-ar="«منار» في العربية هو المنارة، الضوء الذي يهتدي به من يسير في العتمة. هذا ما أسعى إليه في عملي: أن أوضّح المشكلة لصاحبها قبل أن أكتب سطراً واحداً من الكود." data-en="In Arabic, “Manar” means a beacon, the light that guides those walking in the dark. That is what I aim for in my work: to make the problem clear to its owner before I write a single line of code.">«منار» في العربية هو المنارة، الضوء الذي يهتدي به من يسير في العتمة. هذا ما أسعى إليه في عملي: أن أوضّح المشكلة لصاحبها قبل أن أكتب سطراً واحداً من الكود.</p>
+<p data-ar="أنا خريجة هندسة حاسوب، أجمع بين التفكير التحليلي والتنفيذ البرمجي لأبني حلولاً عملية تقدّم قيمة حقيقية." data-en="I’m a computer engineering graduate who combines analytical thinking with hands-on development to build practical solutions that create real value.">أنا خريجة هندسة حاسوب، أجمع بين التفكير التحليلي والتنفيذ البرمجي لأبني حلولاً عملية تقدّم قيمة حقيقية.</p>
+<ul class="way">
+<li><b data-ar="أفهم" data-en="I understand">أفهم</b><span data-ar="أبدأ بالأسئلة قبل الكود، حتى يكون الهدف واضحاً." data-en="I start with questions before code, so the goal is clear.">أبدأ بالأسئلة قبل الكود، حتى يكون الهدف واضحاً.</span></li>
+<li><b data-ar="أرسم" data-en="I shape">أرسم</b><span data-ar="واجهات هادئة سهلة الاستخدام وقواعد بيانات منظمة." data-en="Calm, usable interfaces and well-organised databases.">واجهات هادئة سهلة الاستخدام وقواعد بيانات منظمة.</span></li>
+<li><b data-ar="أبني وأسلّم" data-en="I build and deliver">أبني وأسلّم</b><span data-ar="كود نظيف وقابل للتوسع، ومنتج متكامل جاهز للعمل." data-en="Clean, scalable code and a complete product ready to use.">كود نظيف وقابل للتوسع، ومنتج متكامل جاهز للعمل.</span></li>
+</ul>
 </div>
 <div>
-<h2 data-ar="ماذا أقدّم" data-en="What I offer">ماذا أقدّم</h2>
+<h2 class="disp" data-ar="ماذا أقدّم" data-en="What I offer">ماذا أقدّم</h2>
 <ul class="plain">
 <li data-ar="مواقع وتطبيقات ويب متكاملة" data-en="Complete websites and web applications">مواقع وتطبيقات ويب متكاملة</li>
 <li data-ar="صفحات هبوط" data-en="Landing pages">صفحات هبوط</li>
 <li data-ar="لوحات تحكم" data-en="Admin dashboards">لوحات تحكم</li>
 <li data-ar="أنظمة SaaS" data-en="SaaS systems">أنظمة SaaS</li>
+<li data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</li>
 </ul>
 </div>
 </div></section>
 
-<section id="projects"><div class="wrap">
-<h2 data-ar="مشاريع مختارة" data-en="Selected projects">مشاريع مختارة</h2>
-<ul class="plain project-grid">
-<li class="proj card featured-project"><div class="shot"><img src="assets/manara-library.png" alt="لقطة من الصفحة الرئيسية لمنصة منارة للمكتبة الرقمية"></div>
+<section id="projects"><div class="wrap scene">
+<h2 class="disp" data-ar="مشاريع مختارة" data-en="Selected projects">مشاريع مختارة</h2>
+<div class="grid">
+<article class="card big"><div class="shot"><img src="assets/manara-library.png" alt="منصة منارة للمكتبة الرقمية"></div>
 <h3 data-ar="منارة | منصة لإدارة الكتب واستعارتها رقميًا" data-en="Manara | Digital Book and Borrowing Management Platform">منارة | منصة لإدارة الكتب واستعارتها رقميًا</h3>
-<p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p></li>
-<li class="proj card coworking-project"><div class="shot"><img src="assets/coworking-saas.png" alt="لقطة من واجهة ديوان لإدارة مساحات العمل"></div>
+<p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p></article>
+<article class="card"><div class="shot"><img src="assets/coworking-saas.png" alt="واجهة ديوان لإدارة مساحات العمل"></div>
 <h3 data-ar="ديوان | نظام SaaS لإدارة مساحات العمل" data-en="Diwan | Coworking Space Management SaaS">ديوان | نظام SaaS لإدارة مساحات العمل</h3>
-<p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p></li>
-<li class="proj card gym-project"><div class="shot"><img src="assets/gym-system.png" alt="لقطة من واجهة تسجيل الدخول لنظام إدارة نادي مراس الرياضي"></div>
+<p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p></article>
+<article class="card"><div class="shot"><img src="assets/gym-system.png" alt="نظام إدارة نادي مراس الرياضي"></div>
 <h3 data-ar="مراس | نظام لإدارة صالة رياضية" data-en="Miras | Gym Management System">مراس | نظام لإدارة صالة رياضية</h3>
-<p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p></li>
-</ul>
+<p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p></article>
+</div>
 </div></section>
 
-<section id="experience"><div class="wrap two">
+<section id="experience"><div class="wrap two scene">
 <div class="exp">
-<h2 data-ar="الخبرة والتعليم" data-en="Experience and education">الخبرة والتعليم</h2>
+<h2 class="disp" data-ar="الخبرة والتعليم" data-en="Experience and education">الخبرة والتعليم</h2>
 <ul class="plain">
 <li><strong data-ar="هندسة الحاسوب" data-en="Computer Engineering">هندسة الحاسوب</strong><span data-ar="الجامعة الإسلامية بغزة" data-en="The Islamic University of Gaza">الجامعة الإسلامية بغزة</span></li>
 <li><strong data-ar="تدريب مهني" data-en="Vocational training">تدريب مهني</strong><span data-ar="شركة رؤيا تك" data-en="Ruyatech">شركة رؤيا تك</span></li>
@@ -254,92 +176,63 @@ html[dir] .card:hover h3{translate:none}
 </ul>
 </div>
 <div>
-<h2 data-ar="الأدوات" data-en="Tools">الأدوات</h2>
+<h2 class="disp" data-ar="الأدوات" data-en="Tools">الأدوات</h2>
 <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Flutter</span><span>FastAPI</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span><span>Laravel</span></div>
 </div>
 </div></section>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2 data-ar="لنبنِ شيئاً معاً" data-en="Let’s build something together">لنبنِ شيئاً معاً</h2>
+<section id="contact" class="contact"><div class="wrap scene">
+<h2 class="disp" data-ar="عندك فكرة؟ لنبنِها معاً" data-en="Have an idea? Let’s build it together">عندك فكرة؟ لنبنِها معاً</h2>
 <p data-ar="غزة، فلسطين" data-en="Gaza, Palestine">غزة، فلسطين</p>
-<form class="contact-form" action="https://formsubmit.co/manarbasim.2000@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New message from Manar Basim’s portfolio">
-<input type="hidden" name="_template" value="table">
-<label for="contact-name"><span data-ar="الاسم" data-en="Name">Name</span><input id="contact-name" type="text" name="name" autocomplete="name" required placeholder="Your name" data-ar-placeholder="اسمك" data-en-placeholder="Your name"></label>
-<label for="contact-email"><span data-ar="البريد الإلكتروني" data-en="Email address">Email address</span><input id="contact-email" type="text" inputmode="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com" data-ar-placeholder="بريدك الإلكتروني" data-en-placeholder="you@example.com"></label>
-<label class="wide" for="contact-subject"><span data-ar="الموضوع" data-en="Subject">Subject</span><input id="contact-subject" type="text" name="subject" required placeholder="How can I help?" data-ar-placeholder="كيف يمكنني مساعدتك؟" data-en-placeholder="How can I help?"></label>
-<label class="wide" for="contact-message"><span data-ar="الرسالة" data-en="Message">Message</span><textarea id="contact-message" name="message" required placeholder="Write your message here" data-ar-placeholder="اكتبي رسالتك هنا" data-en-placeholder="Write your message here"></textarea></label>
-<button type="submit" data-ar="إرسال الرسالة" data-en="Send message">Send message</button>
+<form class="form" action="https://formsubmit.co/manarbasim.2000@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New message from Manar Basim’s portfolio"><input type="hidden" name="_template" value="table">
+<label for="n"><span data-ar="الاسم" data-en="Name">الاسم</span><input id="n" type="text" name="name" autocomplete="name" required data-arp="اسمك" data-enp="Your name" placeholder="اسمك"></label>
+<label for="e"><span data-ar="البريد الإلكتروني" data-en="Email address">البريد الإلكتروني</span><input id="e" type="text" inputmode="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" required data-arp="بريدك الإلكتروني" data-enp="you@example.com" placeholder="بريدك الإلكتروني"></label>
+<label class="w" for="s"><span data-ar="الموضوع" data-en="Subject">الموضوع</span><input id="s" type="text" name="subject" required data-arp="كيف يمكنني مساعدتك؟" data-enp="How can I help?" placeholder="كيف يمكنني مساعدتك؟"></label>
+<label class="w" for="m"><span data-ar="الرسالة" data-en="Message">الرسالة</span><textarea id="m" name="message" required data-arp="اكتب رسالتك هنا" data-enp="Write your message here" placeholder="اكتب رسالتك هنا"></textarea></label>
+<button type="submit" data-ar="إرسال الرسالة" data-en="Send message">إرسال الرسالة</button>
 </form>
 <div class="social">
-<a class="mail" href="mailto:manarbasim.2000@gmail.com" aria-label="Email Manar" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 5.5h16.4A1.8 1.8 0 0 1 22 7.3v9.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 16.7V7.3a1.8 1.8 0 0 1 1.8-1.8Zm.1 2 8.1 6.1 8.1-6.1H3.9Zm16.1 9V9.5l-7.4 5.6a1 1 0 0 1-1.2 0L4 9.5v7h16Z"/></svg><span>manarbasim.2000@gmail.com</span></a>
-<a href="https://www.linkedin.com/in/manar-basim-58a093204/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.27 2.36 4.27 5.43v6.31ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
-<a href="https://github.com/manar2000-eng" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.29-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.65.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
-<a href="https://www.instagram.com/manarbasim._/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
+<a class="mail" href="mailto:manarbasim.2000@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 5.5h16.4A1.8 1.8 0 0 1 22 7.3v9.4a1.8 1.8 0 0 1-1.8 1.8H3.8A1.8 1.8 0 0 1 2 16.7V7.3a1.8 1.8 0 0 1 1.8-1.8Zm.1 2 8.1 6.1 8.1-6.1H3.9Zm16.1 9V9.5l-7.4 5.6a1 1 0 0 1-1.2 0L4 9.5v7h16Z"/></svg><span>manarbasim.2000@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/manar-basim-58a093204/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.27 2.36 4.27 5.43v6.31ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+<a href="https://github.com/manar2000-eng" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.29-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.65.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.6 5.22-5.08 5.5.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+<a href="https://www.instagram.com/manarbasim._/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8Zm4.2 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg></a>
 </div>
 </div></section>
 <footer>© 2026 Manar Basim Abu Alatta</footer>
 
 <script>
 (function(){
-var en=true,btn=document.getElementById('lang');
-function applyLanguage(){
-document.documentElement.lang=en?'en':'ar';
-document.documentElement.dir=en?'ltr':'rtl';
-btn.textContent=en?'عربي':'English';
-document.querySelectorAll('[data-ar]').forEach(function(el){el.textContent=en?el.dataset.en:el.dataset.ar;});
-document.querySelectorAll('[data-ar-placeholder]').forEach(function(el){el.placeholder=en?el.dataset.enPlaceholder:el.dataset.arPlaceholder;});
-}
-applyLanguage();
-btn.addEventListener('click',function(){en=!en;applyLanguage();});
-})();
-</script>
-<script>
-(function(){
-var d=document,root=d.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var bar=d.createElement('div');bar.id='bar';d.body.appendChild(bar);
-function prog(){var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';}
-addEventListener('scroll',prog,{passive:true});prog();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
-if(!rm){d.querySelectorAll('.hero h1,.hero .role,.hero .rotator,.hero p,.hero .btns,.hero .photo,section h2,section .plain li,section p,section .tags span,section .social a,section footer').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);});}
-var links=[].slice.call(d.querySelectorAll('nav a'));
-var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
-d.querySelectorAll('section[id]').forEach(function(s){so.observe(s);});
-var lb=d.getElementById('lang'),tb=d.createElement('button'),w=d.createElement('div');
-tb.className='lang';tb.type='button';w.className='tools';
-var dark=true;
-function setT(){root.setAttribute('data-theme',dark?'dark':'light');tb.textContent=dark?'☀':'☾';tb.setAttribute('aria-label',dark?'Light mode':'Dark mode');}
-tb.onclick=function(){
-var flip=function(){dark=!dark;setT();if(!rm)tb.animate([{transform:'rotate(-120deg) scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'ease-out'});};
-if(rm){flip();return;}
-if(!d.startViewTransition){root.classList.add('tx');flip();setTimeout(function(){root.classList.remove('tx');},700);return;}
-var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-d.startViewTransition(flip).ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'});}).catch(function(){});
-};setT();
-lb.parentNode.insertBefore(w,lb);w.appendChild(tb);w.appendChild(lb);
-var ph=d.querySelector('.photo');
-if(!rm&&matchMedia('(pointer:fine)').matches){
-ph.style.transition='transform .5s cubic-bezier(.2,.75,.25,1)';
-ph.addEventListener('mousemove',function(e){var r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*18)+'deg) rotateX('+(-y*14)+'deg) scale(1.045)';});
-ph.addEventListener('mouseleave',function(){ph.style.transform='';});}
-var T={ar:['مواقع وتطبيقات ويب','لوحات تحكم','أنظمة SaaS','صفحات هبوط'],en:['Websites and web apps','Dashboards','SaaS systems','Landing pages']},ri=0,rot=d.getElementById('rot');
-function setR(){rot.textContent=T[root.lang==='en'?'en':'ar'][ri];}
-setR();lb.addEventListener('click',setR);
-if(!rm)setInterval(function(){rot.style.opacity=0;rot.style.transform='translateY(6px)';setTimeout(function(){ri=(ri+1)%4;setR();rot.style.opacity=1;rot.style.transform='none';},400);},2800);
-})();
-</script>
-<script>
-(function(){var ph=document.querySelector('.photo'),L=['سداسي','قوس','شكل عضوي','متراكبة'],p=document.createElement('div');p.className='fp';
-L.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=function(){ph.dataset.f=i+9;[].forEach.call(p.children,function(c,j){c.setAttribute('aria-pressed',j===i);});};p.appendChild(b);});
-ph.dataset.f=12;})();
-</script>
-<script>
-(function(){var d=document,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,hd=d.querySelector('header.top'),hero=d.querySelector('.hero').parentElement,tk=false;
-function upd(){tk=false;hd.classList.toggle('sc',scrollY>24);if(rm){hero.style.opacity='';hero.style.transform='';return;}
-var end=hero.offsetTop+hero.offsetHeight-innerHeight*.18,start=Math.max(0,end-innerHeight*.62),p=Math.max(0,Math.min(1,(scrollY-start)/Math.max(1,end-start)));
-hero.style.opacity=(1-p).toFixed(3);hero.style.transform='scale('+(1-.035*p).toFixed(4)+')';}
-addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();
-d.getElementById('lang').addEventListener('click',function(){d.querySelectorAll('[data-ar]').forEach(function(el){el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});});});
+var d=document,r=d.documentElement,$=function(s){return d.querySelector(s)},A=function(s){return [].slice.call(d.querySelectorAll(s))},
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ar=false,lb=$('#lang'),
+st=$('.stage'),bm=$('.beam'),mk=$('.logo svg'),ox=0,oy=0,tx=null,lt=0,cur=180,vis=true;
+function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';}
+function place(){var m=mk.getBoundingClientRect();ox=m.left+m.width/2-st.getBoundingClientRect().left;oy=-$('header').offsetHeight/2;pose(cur);}
+function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
+A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
+A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});place();sc();}
+lb.onclick=function(){ar=!ar;lang();};
+var th=$('#th'),dk=true;
+function theme(){r.dataset.theme=dk?'dark':'light';th.textContent=dk?'☀':'☾';}
+th.onclick=function(){dk=!dk;theme();};theme();
+if(!rm){r.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting);});},{rootMargin:'-18% 0px -18% 0px'});
+A('.scene').forEach(function(s){io.observe(s);});}
+var links=A('nav a'),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});});},{rootMargin:'-45% 0px -50% 0px'});
+A('section[id]').forEach(function(s){so.observe(s);});
+var hr=$('.hero'),pg=$('#pg');
+function sc(){var h=r.scrollHeight-innerHeight,p=Math.min(1,scrollY/(innerHeight*.8));pg.style.transform='scaleX('+(h>0?Math.min(scrollY/h,1):0)+')';
+if(!rm){hr.style.opacity=(1-p).toFixed(3);hr.style.transform='scale('+(1-.05*p).toFixed(3)+')';}}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',function(){place();sc();});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
+place();sc();
+if(rm){cur=165;pose(cur);}else{
+new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(st);
+st.addEventListener('pointermove',function(e){var s=st.getBoundingClientRect(),a=Math.atan2(e.clientX-s.left-ox,-(e.clientY-s.top-oy))*180/Math.PI;if(a<0)a+=360;tx=Math.max(100,Math.min(260,a));lt=performance.now();});
+(function f(t){if(vis){var a=180+52*Math.sin(t/1100);if(tx!==null&&t-lt<2200)a=tx;cur+=(a-cur)*.1;pose(cur.toFixed(2));}requestAnimationFrame(f);})(0);
+var ph=$('.photo');
+if(matchMedia('(pointer:fine)').matches){ph.addEventListener('mousemove',function(e){var b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)';});ph.addEventListener('mouseleave',function(){ph.style.transform='';});}}
+lang();
 })();
 </script>
 </body>
