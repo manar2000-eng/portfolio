@@ -34,6 +34,10 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
 .stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
 .beam{position:absolute;left:0;top:0;width:2400px;height:2400px;pointer-events:none;background:conic-gradient(from -14deg,transparent 0,rgba(224,174,92,.34) 14deg,transparent 28deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);will-change:transform}
+.reveal-shade,.reveal-glow{position:fixed;inset:0;pointer-events:none}
+.reveal-shade{z-index:30;background:rgba(7,5,4,.84);-webkit-mask-image:radial-gradient(circle 18rem at var(--spot-x,50vw) var(--spot-y,55vh),transparent 0 5.5rem,rgba(0,0,0,.28) 10rem,#000 18rem);mask-image:radial-gradient(circle 18rem at var(--spot-x,50vw) var(--spot-y,55vh),transparent 0 5.5rem,rgba(0,0,0,.28) 10rem,#000 18rem);transition:opacity .35s}
+.reveal-glow{z-index:31;background:radial-gradient(ellipse 15rem 19rem at var(--spot-x,50vw) var(--spot-y,55vh),rgba(255,211,137,.2),rgba(224,174,92,.09) 42%,transparent 78%);mix-blend-mode:screen;opacity:.9;transition:opacity .35s}
+:root[data-theme=light] .reveal-shade,:root[data-theme=light] .reveal-glow{opacity:0;visibility:hidden}
 .hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
 .name{font-size:1.15rem;color:var(--lamp);font-weight:500}
 .tag{font-size:clamp(2.6rem,6.2vw,4.4rem);margin:.4rem 0 1.2rem}
@@ -116,6 +120,8 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 </nav>
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
+
+<div class="reveal-shade" aria-hidden="true"></div><div class="reveal-glow" aria-hidden="true"></div>
 
 <div class="stage" id="top"><div class="beam" aria-hidden="true"></div>
 <div class="wrap hero">
@@ -206,7 +212,7 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 var d=document,r=d.documentElement,$=function(s){return d.querySelector(s)},A=function(s){return [].slice.call(d.querySelectorAll(s))},
 rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ar=false,lb=$('#lang'),
 st=$('.stage'),bm=$('.beam'),mk=$('.logo svg'),ox=0,oy=0,tx=null,lt=0,cur=180,vis=true;
-function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';}
+function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';var p=Math.max(0,Math.min(1,(a-128)/104));r.style.setProperty('--spot-x',(innerWidth*(.12+.76*p)).toFixed(1)+'px');r.style.setProperty('--spot-y',($('header').offsetHeight+innerHeight*(.38+.17*Math.sin(p*Math.PI))).toFixed(1)+'px');}
 function place(){var m=mk.getBoundingClientRect();ox=m.left+m.width/2-st.getBoundingClientRect().left;oy=-$('header').offsetHeight/2;pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
