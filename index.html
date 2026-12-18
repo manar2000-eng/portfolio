@@ -39,7 +39,7 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .tools button{font:inherit;font-size:.9rem;background:none;color:var(--iv);border:1px solid rgba(247,241,227,.4);border-radius:2rem;padding:.15rem .9rem;cursor:pointer;transition:background .2s,color .2s}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
 .stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
-.light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;mix-blend-mode:screen;opacity:.34;transition:opacity .55s}
+.light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;mix-blend-mode:screen;opacity:.42;transition:opacity .55s}
 .beam-off .light-reveal{opacity:0}
 :root[data-theme=light] .light-reveal{visibility:hidden}
 .hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
@@ -125,7 +125,7 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
 
-<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-haze-soft" x="-55%" y="-50%" width="210%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8BC" stop-opacity=".01"/><stop offset=".55" stop-color="#F4C77D" stop-opacity=".08"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".15"/></linearGradient><linearGradient id="beam-core-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D9" stop-opacity=".01"/><stop offset="1" stop-color="#FFE4AD" stop-opacity=".24"/></linearGradient></defs><path id="beam-haze" fill="url(#beam-warm)" filter="url(#beam-haze-soft)" opacity=".4"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".58"/><path id="beam-core" fill="url(#beam-core-color)" opacity=".38"/></svg>
+<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-haze-soft" x="-55%" y="-50%" width="210%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8BC" stop-opacity=".01"/><stop offset=".55" stop-color="#F4C77D" stop-opacity=".09"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".17"/></linearGradient><linearGradient id="beam-core-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D9" stop-opacity=".01"/><stop offset="1" stop-color="#FFE4AD" stop-opacity=".27"/></linearGradient></defs><path id="beam-haze" fill="url(#beam-warm)" filter="url(#beam-haze-soft)" opacity=".4"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".58"/><path id="beam-core" fill="url(#beam-core-color)" opacity=".38"/></svg>
 
 <div class="stage" id="top">
 <div class="wrap hero">
