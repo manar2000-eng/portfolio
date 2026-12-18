@@ -23,9 +23,15 @@ html[lang=en] .disp{font-family:Fraunces,Georgia,serif;font-weight:600;line-heig
 html[dir=ltr] #pg{transform-origin:left}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--n);color:var(--iv)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:.7rem}
-.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:1.6rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.6rem}
 .wm{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.2;font-size:1.15em}
-.logo svg{width:1.7rem;height:2.1rem;color:var(--iv);filter:drop-shadow(0 0 7px rgba(224,174,92,.7))}
+.wm{text-decoration:none;color:inherit}
+.lamp-toggle{display:grid;place-items:center;width:2.5rem;height:2.8rem;padding:0;background:transparent;border:0;border-radius:.6rem;cursor:pointer;color:var(--iv)}
+.lamp-toggle:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.logo svg{width:1.7rem;height:2.1rem;color:var(--iv);filter:drop-shadow(0 0 7px rgba(224,174,92,.7));transition:filter .4s,opacity .4s}
+.lamp-toggle.off svg{filter:none;opacity:.58}
+.lamp-toggle.off svg rect{fill:#756452}
+.lamp-toggle.off svg path:last-child{stroke:#756452}
 nav{display:flex;gap:1.5rem;align-items:center}
 nav a{text-decoration:none;font-size:.95rem;opacity:.78;padding-block:.2rem;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
 nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
@@ -33,7 +39,8 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .tools button{font:inherit;font-size:.9rem;background:none;color:var(--iv);border:1px solid rgba(247,241,227,.4);border-radius:2rem;padding:.15rem .9rem;cursor:pointer;transition:background .2s,color .2s}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
 .stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
-.light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+.light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30;mix-blend-mode:screen;opacity:.34;transition:opacity .55s}
+.beam-off .light-reveal{opacity:0}
 :root[data-theme=light] .light-reveal{visibility:hidden}
 .hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
 .name{font-size:1.15rem;color:var(--lamp);font-weight:500}
@@ -106,9 +113,9 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <body>
 <div id="pg"></div>
 <header><div class="wrap">
-<a class="logo" href="#top" aria-label="Manar">
-<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M10 38l3.5-24h5L22 38z" fill="currentColor"/><rect x="13" y="8" width="6" height="6" fill="#E0AE5C"/><path d="M11 8l5-6 5 6z" fill="currentColor"/><path d="M3 11h7M22 11h7" stroke="#E0AE5C" stroke-width="1.6" stroke-linecap="round"/></svg>
-<span class="wm" data-ar="منار" data-en="Manar">منار</span></a>
+<div class="logo">
+<button class="lamp-toggle" id="lamp-toggle" type="button" aria-label="Turn lighthouse light off" aria-pressed="true" title="Toggle lighthouse light"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M10 38l3.5-24h5L22 38z" fill="currentColor"/><rect x="13" y="8" width="6" height="6" fill="#E0AE5C"/><path d="M11 8l5-6 5 6z" fill="currentColor"/><path d="M3 11h7M22 11h7" stroke="#E0AE5C" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+<a class="wm" href="#top" data-ar="منار" data-en="Manar">منار</a></div>
 <nav>
 <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
 <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
@@ -118,7 +125,7 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
 
-<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-soft" x="-40%" y="-35%" width="180%" height="170%"><feGaussianBlur stdDeviation="42"/></filter><filter id="beam-haze-soft" x="-55%" y="-50%" width="210%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><mask id="beam-aperture" maskUnits="userSpaceOnUse" x="0" y="0"><rect id="mask-base" width="100%" height="100%" fill="white"/><path id="beam-cut" fill="black" filter="url(#beam-soft)"/></mask><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8BC" stop-opacity=".01"/><stop offset=".55" stop-color="#F4C77D" stop-opacity=".10"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".18"/></linearGradient><linearGradient id="beam-core-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D9" stop-opacity=".01"/><stop offset="1" stop-color="#FFE4AD" stop-opacity=".30"/></linearGradient></defs><rect id="beam-shadow" width="100%" height="100%" fill="#070504" fill-opacity=".78" mask="url(#beam-aperture)"/><path id="beam-haze" fill="url(#beam-warm)" filter="url(#beam-haze-soft)" opacity=".46"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".78"/><path id="beam-core" fill="url(#beam-core-color)" opacity=".55"/></svg>
+<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-haze-soft" x="-55%" y="-50%" width="210%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8BC" stop-opacity=".01"/><stop offset=".55" stop-color="#F4C77D" stop-opacity=".08"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".15"/></linearGradient><linearGradient id="beam-core-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D9" stop-opacity=".01"/><stop offset="1" stop-color="#FFE4AD" stop-opacity=".24"/></linearGradient></defs><path id="beam-haze" fill="url(#beam-warm)" filter="url(#beam-haze-soft)" opacity=".4"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".58"/><path id="beam-core" fill="url(#beam-core-color)" opacity=".38"/></svg>
 
 <div class="stage" id="top">
 <div class="wrap hero">
@@ -208,15 +215,18 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 (function(){
 var d=document,r=d.documentElement,$=function(s){return d.querySelector(s)},A=function(s){return [].slice.call(d.querySelectorAll(s))},
 rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ar=false,lb=$('#lang'),
-mk=$('.logo svg'),svg=$('#light-reveal'),cut=$('#beam-cut'),glow=$('#beam-glow'),haze=$('#beam-haze'),core=$('#beam-core'),cur=180;
+mk=$('.logo svg'),svg=$('#light-reveal'),glow=$('#beam-glow'),haze=$('#beam-haze'),core=$('#beam-core'),cur=180;
 function point(theta,sx,sy,w,h){var dx=Math.sin(theta),dy=Math.cos(theta),ts=[];if(dx>0)ts.push((w-sx)/dx);else if(dx<0)ts.push(-sx/dx);if(dy>0)ts.push((h-sy)/dy);else if(dy<0)ts.push(-sy/dy);var t=Math.min.apply(null,ts.filter(function(v){return v>=0;}));return [sx+dx*t,sy+dy*t];}
 function cone(ang,half,sx,sy,w,h){var e1=point(ang-half,sx,sy,w,h),e2=point(ang+half,sx,sy,w,h);return 'M '+sx+' '+sy+' L '+e1[0]+' '+e1[1]+' L '+e2[0]+' '+e2[1]+' Z';}
-function pose(a){var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),sx=box.left+box.width/2,sy=box.top+box.height*.18,ang=(a-180)*Math.PI/180;svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('#mask-base').setAttribute('width',w);svg.querySelector('#mask-base').setAttribute('height',h);cut.setAttribute('d',cone(ang,28*Math.PI/180,sx,sy,w,h));glow.setAttribute('d',cone(ang,28*Math.PI/180,sx,sy,w,h));haze.setAttribute('d',cone(ang,39*Math.PI/180,sx,sy,w,h));core.setAttribute('d',cone(ang,9*Math.PI/180,sx,sy,w,h));}
+function pose(a){var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),sx=box.left+box.width/2,sy=box.top+box.height*.18,ang=(a-180)*Math.PI/180;svg.setAttribute('viewBox','0 0 '+w+' '+h);glow.setAttribute('d',cone(ang,28*Math.PI/180,sx,sy,w,h));haze.setAttribute('d',cone(ang,39*Math.PI/180,sx,sy,w,h));core.setAttribute('d',cone(ang,9*Math.PI/180,sx,sy,w,h));}
 function place(){pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
-A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});place();sc();}
+A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});setLamp();place();sc();}
 lb.onclick=function(){ar=!ar;lang();};
+var lamp=$('#lamp-toggle'),beamOn=true;
+function setLamp(){r.classList.toggle('beam-off',!beamOn);lamp.classList.toggle('off',!beamOn);lamp.setAttribute('aria-pressed',beamOn?'true':'false');lamp.setAttribute('aria-label',ar?(beamOn?'إطفاء ضوء المنارة':'تشغيل ضوء المنارة'):(beamOn?'Turn lighthouse light off':'Turn lighthouse light on'));lamp.title=ar?(beamOn?'إطفاء ضوء المنارة':'تشغيل ضوء المنارة'):(beamOn?'Turn lighthouse light off':'Turn lighthouse light on');}
+lamp.onclick=function(){beamOn=!beamOn;setLamp();};
 var th=$('#th'),dk=true;
 function theme(){r.dataset.theme=dk?'dark':'light';th.textContent=dk?'☀':'☾';}
 th.onclick=function(){dk=!dk;theme();};theme();
