@@ -34,10 +34,8 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
 .stage{position:relative;overflow:hidden;background:var(--n);color:var(--iv)}
 .beam{position:absolute;left:0;top:0;width:2400px;height:2400px;pointer-events:none;background:conic-gradient(from -14deg,transparent 0,rgba(224,174,92,.34) 14deg,transparent 28deg,transparent 360deg);-webkit-mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);mask-image:radial-gradient(circle,#000 0,#000 22%,transparent 50%);will-change:transform}
-.reveal-shade,.reveal-glow{position:fixed;inset:0;pointer-events:none}
-.reveal-shade{z-index:30;background:rgba(7,5,4,.84);-webkit-mask-image:radial-gradient(circle 18rem at var(--spot-x,50vw) var(--spot-y,55vh),transparent 0 5.5rem,rgba(0,0,0,.28) 10rem,#000 18rem);mask-image:radial-gradient(circle 18rem at var(--spot-x,50vw) var(--spot-y,55vh),transparent 0 5.5rem,rgba(0,0,0,.28) 10rem,#000 18rem);transition:opacity .35s}
-.reveal-glow{z-index:31;background:radial-gradient(ellipse 15rem 19rem at var(--spot-x,50vw) var(--spot-y,55vh),rgba(255,211,137,.2),rgba(224,174,92,.09) 42%,transparent 78%);mix-blend-mode:screen;opacity:.9;transition:opacity .35s}
-:root[data-theme=light] .reveal-shade,:root[data-theme=light] .reveal-glow{opacity:0;visibility:hidden}
+.light-reveal{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:30}
+:root[data-theme=light] .light-reveal{visibility:hidden}
 .hero{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:center;padding-block:4.5rem 6rem}
 .name{font-size:1.15rem;color:var(--lamp);font-weight:500}
 .tag{font-size:clamp(2.6rem,6.2vw,4.4rem);margin:.4rem 0 1.2rem}
@@ -121,7 +119,7 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
 
-<div class="reveal-shade" aria-hidden="true"></div><div class="reveal-glow" aria-hidden="true"></div>
+<svg class="light-reveal" id="light-reveal" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="beam-soft"><feGaussianBlur stdDeviation="20"/></filter><mask id="beam-aperture" maskUnits="userSpaceOnUse" x="0" y="0"><rect id="mask-base" width="100%" height="100%" fill="white"/><path id="beam-cut" fill="black" filter="url(#beam-soft)"/></mask><linearGradient id="beam-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".03"/><stop offset="1" stop-color="#E0AE5C" stop-opacity=".20"/></linearGradient></defs><rect id="beam-shadow" width="100%" height="100%" fill="#070504" fill-opacity=".86" mask="url(#beam-aperture)"/><path id="beam-glow" fill="url(#beam-warm)" opacity=".72"/></svg>
 
 <div class="stage" id="top"><div class="beam" aria-hidden="true"></div>
 <div class="wrap hero">
@@ -211,8 +209,9 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 (function(){
 var d=document,r=d.documentElement,$=function(s){return d.querySelector(s)},A=function(s){return [].slice.call(d.querySelectorAll(s))},
 rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ar=false,lb=$('#lang'),
-st=$('.stage'),bm=$('.beam'),mk=$('.logo svg'),ox=0,oy=0,tx=null,lt=0,cur=180,vis=true;
-function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';var p=Math.max(0,Math.min(1,(a-128)/104));r.style.setProperty('--spot-x',(innerWidth*(.12+.76*p)).toFixed(1)+'px');r.style.setProperty('--spot-y',($('header').offsetHeight+innerHeight*(.38+.17*Math.sin(p*Math.PI))).toFixed(1)+'px');}
+st=$('.stage'),bm=$('.beam'),mk=$('.logo svg'),svg=$('#light-reveal'),cut=$('#beam-cut'),glow=$('#beam-glow'),ox=0,oy=0,cur=180,vis=true;
+function point(theta,sx,sy,w,h){var dx=Math.sin(theta),dy=Math.cos(theta),ts=[];if(dx>0)ts.push((w-sx)/dx);else if(dx<0)ts.push(-sx/dx);if(dy>0)ts.push((h-sy)/dy);else if(dy<0)ts.push(-sy/dy);var t=Math.min.apply(null,ts.filter(function(v){return v>=0;}));return [sx+dx*t,sy+dy*t];}
+function pose(a){bm.style.transform='translate('+(ox-1200)+'px,'+(oy-1200)+'px) rotate('+a+'deg)';var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),sx=box.left+box.width/2,sy=box.top+box.height*.18,ang=(a-180)*Math.PI/180,half=13*Math.PI/180,e1=point(ang-half,sx,sy,w,h),e2=point(ang+half,sx,sy,w,h),d='M '+sx+' '+sy+' L '+e1[0]+' '+e1[1]+' L '+e2[0]+' '+e2[1]+' Z';svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.querySelector('#mask-base').setAttribute('width',w);svg.querySelector('#mask-base').setAttribute('height',h);cut.setAttribute('d',d);glow.setAttribute('d',d);}
 function place(){var m=mk.getBoundingClientRect();ox=m.left+m.width/2-st.getBoundingClientRect().left;oy=-$('header').offsetHeight/2;pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
@@ -232,10 +231,9 @@ if(!rm){hr.style.opacity=(1-p).toFixed(3);hr.style.transform='scale('+(1-.05*p).
 addEventListener('scroll',sc,{passive:true});addEventListener('resize',function(){place();sc();});
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(place);
 place();sc();
-if(rm){cur=165;pose(cur);}else{
+if(rm){cur=165;place();}else{
 new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(st);
-st.addEventListener('pointermove',function(e){var s=st.getBoundingClientRect(),a=Math.atan2(e.clientX-s.left-ox,-(e.clientY-s.top-oy))*180/Math.PI;if(a<0)a+=360;tx=Math.max(100,Math.min(260,a));lt=performance.now();});
-(function f(t){if(vis){var a=180+52*Math.sin(t/1100);if(tx!==null&&t-lt<2200)a=tx;cur+=(a-cur)*.1;pose(cur.toFixed(2));}requestAnimationFrame(f);})(0);
+(function f(t){if(vis){var a=180+52*Math.sin(t/1500);cur+=(a-cur)*.1;pose(cur.toFixed(2));}requestAnimationFrame(f);})(0);
 var ph=$('.photo');
 if(matchMedia('(pointer:fine)').matches){ph.addEventListener('mousemove',function(e){var b=ph.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;ph.style.transform='perspective(900px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg)';});ph.addEventListener('mouseleave',function(){ph.style.transform='';});}}
 lang();
