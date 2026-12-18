@@ -71,6 +71,21 @@ section h2{font-size:2.1rem;margin-bottom:1.6rem}
 .way span{color:var(--mu)}
 ul.plain{list-style:none;margin:0;padding:0}
 ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
+.offer-intro{color:var(--mu);margin:-.8rem 0 1.2rem}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.offer-card{position:relative;min-height:9.2rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;padding:1rem;background:linear-gradient(145deg,var(--sf),color-mix(in srgb,var(--n2) 14%,var(--sf)));border:1px solid var(--ln);border-radius:.55rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.offer-card::after{content:"";position:absolute;inset-inline-start:-1.5rem;bottom:-2rem;width:5rem;height:5rem;border-radius:50%;background:var(--lamp);opacity:.07;filter:blur(1.2rem);transition:opacity .25s,scale .25s}
+.offer-card:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 26px rgba(15,10,7,.16)}
+.offer-card:hover::after{opacity:.2;scale:1.4}
+.offer-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.offer-icon{width:2.35rem;height:2.35rem;display:grid;place-items:center;color:var(--lamp);background:color-mix(in srgb,var(--lamp) 13%,transparent);border:1px solid color-mix(in srgb,var(--lamp) 28%,transparent);border-radius:.45rem}
+.offer-icon svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.offer-number{font:600 .75rem/1 "Fraunces",Georgia,serif;color:var(--mu);opacity:.7;letter-spacing:.08em}
+.offer-card h3{font-size:1rem;line-height:1.45;margin:0}
+.offer-card p{font-size:.82rem;line-height:1.55;color:var(--mu);margin:0}
+.offer-card:last-child{grid-column:1/-1;min-height:6.5rem;display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:initial}
+.offer-card:last-child .offer-card-top{grid-row:1/3;grid-column:1}
+.offer-card:last-child h3,.offer-card:last-child p{grid-column:2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:.5rem;padding:1.1rem;display:flex;flex-direction:column;gap:.8rem;transition:translate .3s,border-color .3s}
 .card:hover{translate:0 -5px;border-color:var(--gold)}
@@ -157,13 +172,14 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 </div>
 <div>
 <h2 class="disp" data-ar="ماذا أقدّم" data-en="What I offer">ماذا أقدّم</h2>
-<ul class="plain">
-<li data-ar="مواقع وتطبيقات ويب متكاملة" data-en="Complete websites and web applications">مواقع وتطبيقات ويب متكاملة</li>
-<li data-ar="صفحات هبوط" data-en="Landing pages">صفحات هبوط</li>
-<li data-ar="لوحات تحكم" data-en="Admin dashboards">لوحات تحكم</li>
-<li data-ar="أنظمة SaaS" data-en="SaaS systems">أنظمة SaaS</li>
-<li data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</li>
-</ul>
+<p class="offer-intro" data-ar="أحوّل احتياجاتك إلى تجارب رقمية واضحة وعملية." data-en="I turn your needs into clear, practical digital experiences.">أحوّل احتياجاتك إلى تجارب رقمية واضحة وعملية.</p>
+<div class="offer-grid">
+<article class="offer-card"><div class="offer-card-top"><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></span><span class="offer-number">01</span></div><h3 data-ar="مواقع وتطبيقات ويب" data-en="Websites &amp; web apps">مواقع وتطبيقات ويب</h3><p data-ar="تجربة متكاملة من أول صفحة." data-en="A complete experience, from the first page.">تجربة متكاملة من أول صفحة.</p></article>
+<article class="offer-card"><div class="offer-card-top"><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h3"/><path d="m16 15 2 2 4-5"/></svg></span><span class="offer-number">02</span></div><h3 data-ar="صفحات هبوط" data-en="Landing pages">صفحات هبوط</h3><p data-ar="محتوى مركز يوجّه للخطوة التالية." data-en="Focused content that guides the next step.">محتوى مركز يوجّه للخطوة التالية.</p></article>
+<article class="offer-card"><div class="offer-card-top"><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12"/><path d="M13 14h4M13 17h4"/></svg></span><span class="offer-number">03</span></div><h3 data-ar="لوحات تحكم" data-en="Admin dashboards">لوحات تحكم</h3><p data-ar="بيانات وعمليات مرتبة في مكان واحد." data-en="Data and workflows, organised in one place.">بيانات وعمليات مرتبة في مكان واحد.</p></article>
+<article class="offer-card"><div class="offer-card-top"><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10M8 5l8 4"/></svg></span><span class="offer-number">04</span></div><h3 data-ar="أنظمة SaaS" data-en="SaaS platforms">أنظمة SaaS</h3><p data-ar="خدمات رقمية مصممة لاحتياجات حقيقية." data-en="Digital services shaped around real needs.">خدمات رقمية مصممة لاحتياجات حقيقية.</p></article>
+<article class="offer-card"><div class="offer-card-top"><span class="offer-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.2A2 2 0 0 0 9 17h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></span><span class="offer-number">05</span></div><h3 data-ar="متاجر إلكترونية" data-en="E-commerce stores">متاجر إلكترونية</h3><p data-ar="رحلة تسوق سهلة من التصفح حتى الطلب." data-en="A smooth journey from browsing to checkout.">رحلة تسوق سهلة من التصفح حتى الطلب.</p></article>
+</div>
 </div>
 </div></section>
 
