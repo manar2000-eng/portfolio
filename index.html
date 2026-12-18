@@ -35,6 +35,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 nav{display:flex;gap:1.5rem;align-items:center}
 nav a{text-decoration:none;font-size:.95rem;opacity:.78;padding-block:.2rem;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
 nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
+.menu-toggle{display:none;place-items:center;width:2.6rem;height:2.6rem;padding:.55rem;background:transparent;color:var(--iv);border:1px solid rgba(247,241,227,.35);border-radius:.45rem;cursor:pointer}
+.menu-toggle svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:rotate .2s}
+.menu-toggle[aria-expanded=true] svg{rotate:90deg}
 .tools{display:flex;gap:.5rem}
 .tools button{font:inherit;font-size:.9rem;background:none;color:var(--iv);border:1px solid rgba(247,241,227,.4);border-radius:2rem;padding:.15rem .9rem;cursor:pointer;transition:background .2s,color .2s}
 .tools button:hover{background:var(--lamp);color:var(--n);border-color:var(--lamp)}
@@ -109,7 +112,7 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 .js .scene.in{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (max-width:780px){.hero,.two,.grid,.form{grid-template-columns:1fr}.photo{order:-1}.card.big,.form .w,.form button{grid-column:auto}nav a.hide{display:none}.hero{padding-block:2rem 4rem}nav{gap:1rem}.logo span{display:none}}
+@media (max-width:780px){.hero,.two,.grid,.form{grid-template-columns:1fr}.photo{order:-1}.card.big,.form .w,.form button{grid-column:auto}.hero{padding-block:2rem 4rem}.logo span.wm{display:block}header .wrap{position:relative}#menu-toggle{display:grid}nav{display:none;position:absolute;top:100%;inset-inline:0;z-index:45;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.1rem;background:var(--n);border-top:1px solid rgba(247,241,227,.14);box-shadow:0 14px 28px rgba(0,0,0,.25)}nav.open{display:flex}nav a,nav a.hide{display:block;padding:.75rem .15rem;border-bottom:1px solid rgba(247,241,227,.12)}nav a:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -118,12 +121,13 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="logo">
 <button class="lamp-toggle" id="lamp-toggle" type="button" aria-label="Turn lighthouse light off" aria-pressed="true" title="Toggle lighthouse light"><svg viewBox="0 0 32 40" aria-hidden="true"><path d="M10 38l3.5-24h5L22 38z" fill="currentColor"/><rect x="13" y="8" width="6" height="6" fill="#E0AE5C"/><path d="M11 8l5-6 5 6z" fill="currentColor"/><path d="M3 11h7M22 11h7" stroke="#E0AE5C" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 <a class="wm" href="#top" data-ar="منار" data-en="Manar">منار</a></div>
-<nav>
+<nav id="main-nav">
 <a href="#about" data-ar="نبذة" data-en="About">نبذة</a>
 <a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a>
 <a class="hide" href="#experience" data-ar="الخبرة" data-en="Experience">الخبرة</a>
 <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
 </nav>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <div class="tools"><button id="th" type="button" aria-label="Theme">☾</button><button id="lang" type="button" aria-label="Language">English</button></div>
 </div></header>
 
@@ -225,8 +229,15 @@ function pose(a){var w=innerWidth,h=innerHeight,box=mk.getBoundingClientRect(),s
 function place(){pose(cur);}
 function lang(){r.lang=ar?'ar':'en';r.dir=ar?'rtl':'ltr';lb.textContent=ar?'English':'عربي';
 A('[data-en]').forEach(function(e){e.textContent=ar?e.dataset.ar:e.dataset.en;});
-A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});setLamp();place();sc();}
+A('[data-enp]').forEach(function(e){e.placeholder=ar?e.dataset.arp:e.dataset.enp;});setLamp();setMenuState(nav.classList.contains('open'));place();sc();}
 lb.onclick=function(){ar=!ar;lang();};
+var menu=$('#menu-toggle'),nav=$('#main-nav');
+function setMenuState(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open?'true':'false');var label=ar?(open?'إغلاق القائمة':'فتح قائمة التنقل'):(open?'Close navigation menu':'Open navigation menu');menu.setAttribute('aria-label',label);menu.title=label;}
+menu.onclick=function(){setMenuState(menu.getAttribute('aria-expanded')!=='true');};
+nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenuState(false);});});
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenuState(false);menu.focus();}});
+d.addEventListener('click',function(e){if(!e.target.closest('header'))setMenuState(false);});
+addEventListener('resize',function(){if(innerWidth>780)setMenuState(false);});
 var lamp=$('#lamp-toggle'),beamOn=true;
 function setLamp(){r.classList.toggle('beam-off',!beamOn);lamp.classList.toggle('off',!beamOn);lamp.setAttribute('aria-pressed',beamOn?'true':'false');lamp.setAttribute('aria-label',ar?(beamOn?'إطفاء ضوء المنارة':'تشغيل ضوء المنارة'):(beamOn?'Turn lighthouse light off':'Turn lighthouse light on'));lamp.title=ar?(beamOn?'إطفاء ضوء المنارة':'تشغيل ضوء المنارة'):(beamOn?'Turn lighthouse light off':'Turn lighthouse light on');}
 lamp.onclick=function(){beamOn=!beamOn;setLamp();};
