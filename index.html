@@ -3,21 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>منار باسم أبو العطا | Manar Basim Abu Alatta</title>
-<meta name="description" content="منار باسم أبو العطا، مطوّرة ويب متكاملة من غزة. أُنير الطريق من الفكرة إلى المنتج.">
+<title>Manar Basim Abu Alatta | Full-Stack Web Developer in Gaza</title>
+<meta name="description" content="Manar Basim Abu Alatta is a Full-Stack Web Developer from Gaza, Palestine, building practical websites, web applications, and custom digital systems.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2E1F16">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer">
-<meta property="og:description" content="From idea to product. Full-Stack Web Developer from Gaza, Palestine.">
-<meta property="og:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_PS">
+<meta property="og:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer in Gaza">
+<meta property="og:description" content="Websites, applications, and custom digital systems — from idea to a practical product.">
+<meta property="og:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Manar Basim Abu Alatta — Full-Stack Web Developer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer">
-<meta name="twitter:description" content="From idea to product. Full-Stack Web Developer from Gaza, Palestine.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.png">
+<meta name="twitter:title" content="Manar Basim Abu Alatta | Full-Stack Web Developer in Gaza">
+<meta name="twitter:description" content="Websites, applications, and custom digital systems — from idea to a practical product.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 40'%3E%3Crect width='32' height='40' fill='%232E1F16'/%3E%3Cpath d='M10 38l3.5-24h5L22 38z' fill='%23F7F1E3'/%3E%3Crect x='13' y='8' width='6' height='6' fill='%23E0AE5C'/%3E%3Cpath d='M11 8l5-6 5 6z' fill='%23F7F1E3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@500;600&family=Fraunces:wght@600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manar Basim Abu Alatta","alternateName":"منار باسم أبو العطا","jobTitle":"Full-Stack Web Developer","description":"Full-Stack Web Developer from Gaza, Palestine, building websites, web applications, and custom digital systems.","image":"https://raw.githubusercontent.com/manar2000-eng/portfolio/main/assets/social-preview.jpg","address":{"@type":"PostalAddress","addressLocality":"Gaza","addressCountry":"PS"},"knowsAbout":["Full-Stack Web Development","Web Applications","Laravel","PHP","JavaScript","HTML","CSS","Bootstrap"],"sameAs":["https://www.linkedin.com/in/manar-basim-58a093204/","https://github.com/manar2000-eng","https://www.instagram.com/manarbasim._/"]}</script>
 <style>
 :root{--n:#2E1F16;--n2:#47311F;--iv:#F7F1E3;--lamp:#E0AE5C;--bg:#F7F1E3;--sf:#EADCC6;--ink:#2E1F16;--mu:#6B5646;--gold:#8A5A2B;--ln:rgba(46,31,22,.22);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme=dark]{--bg:#1A120C;--sf:#2B1D13;--ink:#EFE7D4;--mu:#CDBBA6;--gold:#E0AE5C;--ln:rgba(239,231,212,.2);color-scheme:dark}
@@ -65,6 +72,8 @@ nav a:hover,nav a.on{opacity:1;border-color:var(--lamp)}
 .btn:hover{transform:translateY(-3px)}
 .btn.main{background:var(--lamp);color:var(--n);font-weight:600}
 .btn.alt{color:var(--iv)}.btn.alt:hover{background:rgba(224,174,92,.15)}
+.btn.resume{display:inline-flex;align-items:center;gap:.55rem;color:var(--iv)}
+.btn.resume svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .photo{position:relative;isolation:isolate;justify-self:center;width:min(100%,19rem);aspect-ratio:3/4;transition:transform .5s cubic-bezier(.2,.75,.25,1)}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:.4rem;display:block}
 .photo::before,.photo::after{content:"";position:absolute;inset:0;border:1.5px solid var(--lamp);border-radius:.4rem}
@@ -115,6 +124,7 @@ ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
 .tags span{background:var(--sf);border:1px solid var(--ln);padding:.2rem 1rem;border-radius:2rem;font-size:.95rem;transition:background .2s,color .2s}
 .tags span:hover{background:var(--gold);color:var(--bg)}
 .exp strong{display:block}.exp span{color:var(--mu)}
+.exp-intro{margin:-.8rem 0 1rem;color:var(--mu)}
 .contact{background:var(--n);color:var(--iv);text-align:center;border:0;position:relative;overflow:hidden}
 .contact h2{color:var(--lamp)}
 .contact::before{content:"";position:absolute;width:30rem;height:30rem;inset-inline-end:-8rem;top:-12rem;border-radius:50%;background:radial-gradient(circle,rgba(224,174,92,.22),transparent 65%);pointer-events:none}
@@ -172,16 +182,16 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="name" data-ar="منار باسم أبو العطا" data-en="Manar Basim Abu Alatta">منار باسم أبو العطا</div>
 <h1 class="tag disp" data-ar="أُنير الطريق من الفكرة إلى المنتج" data-en="I light the way from idea to product">أُنير الطريق من الفكرة إلى المنتج</h1>
 <p class="lead" data-ar="مطوّرة ويب متكاملة (Full-Stack) من غزة، فلسطين. أبني مواقع وتطبيقات وأنظمة مخصصة، من فهم الفكرة حتى تسليم منتج رقمي متكامل." data-en="Full-Stack Web Developer from Gaza, Palestine. I build websites, applications and custom systems, from understanding the idea to delivering a complete digital product.">مطوّرة ويب متكاملة (Full-Stack) من غزة، فلسطين. أبني مواقع وتطبيقات وأنظمة مخصصة، من فهم الفكرة حتى تسليم منتج رقمي متكامل.</p>
-<div class="btns"><a class="btn main" href="#contact" data-ar="تواصل معي" data-en="Get in touch">تواصل معي</a><a class="btn alt" href="#projects" data-ar="شاهد أعمالي" data-en="View my work">شاهد أعمالي</a></div>
+<div class="btns"><a class="btn main" href="#contact" data-ar="تواصل معي" data-en="Get in touch">تواصل معي</a><a class="btn alt" href="#projects" data-ar="شاهد أعمالي" data-en="View my work">شاهد أعمالي</a><a class="btn resume" href="assets/manar-cv.pdf" download="Manar-Basim-Abu-Alatta-CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span data-ar="تحميل السيرة الذاتية" data-en="Download CV">تحميل السيرة الذاتية</span></a></div>
 </div>
-<div class="photo"><img src="assets/manar-profile.jpeg" alt="Manar Basim Abu Alatta"></div>
+<div class="photo"><img src="assets/manar-profile-optimized.jpg" alt="Portrait of Manar Basim Abu Alatta" width="640" height="1177" fetchpriority="high" decoding="async"></div>
 </div></div>
 
 <section id="about"><div class="wrap two scene">
 <div>
 <h2 class="disp" data-ar="اسمٌ يدلّ الطريق" data-en="A name that shows the way">اسمٌ يدلّ الطريق</h2>
 <p data-ar="«منار» في العربية هو المنارة، الضوء الذي يهتدي به من يسير في العتمة. هذا ما أسعى إليه في عملي: أن أوضّح المشكلة لصاحبها قبل أن أكتب سطراً واحداً من الكود." data-en="In Arabic, “Manar” means a beacon, the light that guides those walking in the dark. That is what I aim for in my work: to make the problem clear to its owner before I write a single line of code.">«منار» في العربية هو المنارة، الضوء الذي يهتدي به من يسير في العتمة. هذا ما أسعى إليه في عملي: أن أوضّح المشكلة لصاحبها قبل أن أكتب سطراً واحداً من الكود.</p>
-<p data-ar="أنا خريجة هندسة حاسوب، أجمع بين التفكير التحليلي والتنفيذ البرمجي لأبني حلولاً عملية تقدّم قيمة حقيقية." data-en="I’m a computer engineering graduate who combines analytical thinking with hands-on development to build practical solutions that create real value.">أنا خريجة هندسة حاسوب، أجمع بين التفكير التحليلي والتنفيذ البرمجي لأبني حلولاً عملية تقدّم قيمة حقيقية.</p>
+<p data-ar="مطوّرة ويب متكاملة من غزة، أبدأ بفهم الفكرة واحتياجات أصحابها، ثم أحوّلها إلى مواقع وتطبيقات وأنظمة عملية سهلة الاستخدام. وبصفتي خريجة هندسة حاسوب، أجمع بين التحليل والتصميم والتنفيذ لبناء حلول رقمية متكاملة." data-en="I’m a Full-Stack Web Developer from Gaza. I start by understanding the idea and its users, then turn it into practical, easy-to-use websites, applications, and systems. My computer engineering background helps me connect clear problem-solving with thoughtful design and hands-on development.">أنا خريجة هندسة حاسوب، أجمع بين التفكير التحليلي والتنفيذ البرمجي لأبني حلولاً عملية تقدّم قيمة حقيقية.</p>
 <ul class="way">
 <li><b data-ar="أفهم" data-en="I understand">أفهم</b><span data-ar="أبدأ بالأسئلة قبل الكود، حتى يكون الهدف واضحاً." data-en="I start with questions before code, so the goal is clear.">أبدأ بالأسئلة قبل الكود، حتى يكون الهدف واضحاً.</span></li>
 <li><b data-ar="أرسم" data-en="I shape">أرسم</b><span data-ar="واجهات هادئة سهلة الاستخدام وقواعد بيانات منظمة." data-en="Calm, usable interfaces and well-organised databases.">واجهات هادئة سهلة الاستخدام وقواعد بيانات منظمة.</span></li>
@@ -204,16 +214,16 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <section id="projects"><div class="wrap scene">
 <h2 class="disp" data-ar="مشاريع مختارة" data-en="Selected projects">مشاريع مختارة</h2>
 <div class="grid">
-<article class="card big"><div class="shot"><img src="assets/manara-library.png" alt="منصة منارة للمكتبة الرقمية"></div>
+<article class="card big"><div class="shot"><img src="assets/manara-library-optimized.jpg" alt="منصة منارة للمكتبة الرقمية" width="1500" height="713" loading="lazy" decoding="async"></div>
 <h3 data-ar="منارة | منصة لإدارة الكتب واستعارتها رقميًا" data-en="Manara | Digital Book and Borrowing Management Platform">منارة | منصة لإدارة الكتب واستعارتها رقميًا</h3>
 <p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p>
 <p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تحليل الاحتياجات وتصميم وتطوير المنصة." data-en="Requirements analysis, platform design, and development.">تحليل الاحتياجات وتصميم وتطوير المنصة.</span></p>
 <a class="preview-link" href="http://manarbasim.byethost10.com/home.php?i=1" target="_blank" rel="noopener noreferrer" data-ar="معاينة المشروع ↗" data-en="Live preview ↗">معاينة المشروع ↗</a></article>
-<article class="card"><div class="shot"><img src="assets/coworking-saas.png" alt="واجهة ديوان لإدارة مساحات العمل"></div>
+<article class="card"><div class="shot"><img src="assets/coworking-saas-optimized.jpg" alt="واجهة ديوان لإدارة مساحات العمل" width="1500" height="720" loading="lazy" decoding="async"></div>
 <h3 data-ar="ديوان | نظام SaaS لإدارة مساحات العمل" data-en="Diwan | Coworking Space Management SaaS">ديوان | نظام SaaS لإدارة مساحات العمل</h3>
 <p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p>
 <p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير تجربة إدارة وحجز مساحات العمل." data-en="Designing and developing the workspace management and booking experience.">تصميم وتطوير تجربة إدارة وحجز مساحات العمل.</span></p></article>
-<article class="card"><div class="shot"><img src="assets/gym-system.png" alt="نظام إدارة نادي مراس الرياضي"></div>
+<article class="card"><div class="shot"><img src="assets/gym-system-optimized.jpg" alt="نظام إدارة نادي مراس الرياضي" width="1500" height="712" loading="lazy" decoding="async"></div>
 <h3 data-ar="مراس | نظام لإدارة صالة رياضية" data-en="Miras | Gym Management System">مراس | نظام لإدارة صالة رياضية</h3>
 <p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p>
 <p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير واجهات وتجربة إدارة النادي." data-en="Designing and developing the club management interface and experience.">تصميم وتطوير واجهات وتجربة إدارة النادي.</span></p>
@@ -224,10 +234,11 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <section id="experience"><div class="wrap two scene">
 <div class="exp">
 <h2 class="disp" data-ar="الخبرة والتعليم" data-en="Experience and education">الخبرة والتعليم</h2>
+<p class="exp-intro" data-ar="أجمع بين دراستي لهندسة الحاسوب والتدريب التطبيقي والعمل الحر، وأطوّر خبرتي عبر مشاريع ويب من فهم المتطلبات إلى بناء التجربة وتسليمها." data-en="I combine my computer engineering education with practical training and freelance work, building web projects from understanding requirements through implementation and delivery.">أجمع بين دراستي لهندسة الحاسوب والتدريب التطبيقي والعمل الحر، وأطوّر خبرتي عبر مشاريع ويب من فهم المتطلبات إلى بناء التجربة وتسليمها.</p>
 <ul class="plain">
-<li><strong data-ar="هندسة الحاسوب" data-en="Computer Engineering">هندسة الحاسوب</strong><span data-ar="الجامعة الإسلامية بغزة" data-en="The Islamic University of Gaza">الجامعة الإسلامية بغزة</span></li>
-<li><strong data-ar="تدريب مهني" data-en="Vocational training">تدريب مهني</strong><span data-ar="شركة رؤيا تك" data-en="Ruyatech">شركة رؤيا تك</span></li>
-<li><strong data-ar="تدريب تقني وعمل حر" data-en="Technical training and freelance work">تدريب تقني وعمل حر</strong><span data-ar="حاضنة الكلية الجامعية (UCAS)" data-en="UCAS college incubator">حاضنة الكلية الجامعية (UCAS)</span></li>
+<li><strong data-ar="هندسة الحاسوب" data-en="Computer Engineering">هندسة الحاسوب</strong><span data-ar="الجامعة الإسلامية بغزة — أساس أكاديمي في البرمجة وحل المشكلات." data-en="The Islamic University of Gaza — academic foundation in programming and problem-solving.">الجامعة الإسلامية بغزة — أساس أكاديمي في البرمجة وحل المشكلات.</span></li>
+<li><strong data-ar="تدريب مهني" data-en="Vocational training">تدريب مهني</strong><span data-ar="شركة رؤيا تك — تدريب وخبرة ضمن بيئة عمل تقنية." data-en="Ruyatech — hands-on training in a professional technology environment.">شركة رؤيا تك — تدريب وخبرة ضمن بيئة عمل تقنية.</span></li>
+<li><strong data-ar="تدريب تقني وعمل حر" data-en="Technical training and freelance work">تدريب تقني وعمل حر</strong><span data-ar="حاضنة الكلية الجامعية (UCAS) — تطبيق المهارات عبر مشاريع وتجارب عمل حر." data-en="UCAS College Incubator — applying technical skills through projects and freelance work.">حاضنة الكلية الجامعية (UCAS) — تطبيق المهارات عبر مشاريع وتجارب عمل حر.</span></li>
 </ul>
 </div>
 <div>
