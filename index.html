@@ -89,8 +89,14 @@ section h2{font-size:2.1rem;margin-bottom:1.6rem}
 .way li::before{content:"";position:absolute;inset-inline-start:0;top:.62rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
 .way b{display:block;color:var(--ink);font-weight:600}
 .way span{color:var(--mu)}
-ul.plain{list-style:none;margin:0;padding:0}
-ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
+.experience-list{position:relative;display:grid;gap:.8rem;margin:0;padding-inline-start:1rem}
+.experience-list::before{content:"";position:absolute;inset-block:.9rem;inset-inline-start:.25rem;width:1px;background:linear-gradient(var(--gold),transparent)}
+.experience-item{position:relative;padding:1rem 1.1rem;background:var(--sf);border:1px solid var(--ln);border-radius:.55rem;transition:transform .22s,border-color .22s}
+.experience-item:hover{transform:translateX(3px);border-color:var(--gold)}
+.experience-item::before{content:"";position:absolute;inset-inline-start:-1.08rem;top:1.2rem;width:.65rem;height:.65rem;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.experience-item strong,.experience-item span{display:block}
+.experience-item strong{font-weight:600}
+.experience-item span{margin-top:.25rem;color:var(--mu);font-size:.93rem;line-height:1.7}
 .offer-intro{color:var(--mu);margin:-.8rem 0 1.2rem}
 .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 .offer-card{position:relative;min-height:9.2rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;padding:1rem;background:linear-gradient(145deg,var(--sf),color-mix(in srgb,var(--n2) 14%,var(--sf)));border:1px solid var(--ln);border-radius:.55rem;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -116,6 +122,8 @@ ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
 .role-note strong{color:var(--gold)}
 .preview-link{display:inline-flex;align-items:center;gap:.45rem;margin-top:.15rem;padding:.5rem .9rem;border:1px solid var(--lamp);border-radius:.35rem;color:var(--lamp);font-size:.92rem;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .preview-link:hover{background:var(--lamp);color:var(--n);transform:translateY(-2px)}
+.preview-link.placeholder{border-style:dashed;color:var(--mu);border-color:var(--ln);cursor:default}
+.preview-link.placeholder:hover{background:transparent;color:var(--mu);transform:none}
 .demo-access{display:grid;gap:.5rem;margin-top:.2rem;padding:.85rem 1rem;background:var(--bg);border:1px solid var(--ln);border-inline-start:3px solid var(--gold);border-radius:.45rem;font-size:.9rem}
 .demo-access-title{font-weight:600;color:var(--ink)}
 .demo-access dl{display:grid;gap:.35rem;margin:0}
@@ -131,6 +139,9 @@ ul.plain li{padding-block:.8rem;border-bottom:1px solid var(--ln)}
 .tags{display:flex;flex-wrap:wrap;gap:.6rem}
 .tags span{background:var(--sf);border:1px solid var(--ln);padding:.2rem 1rem;border-radius:2rem;font-size:.95rem;transition:background .2s,color .2s}
 .tags span:hover{background:var(--gold);color:var(--bg)}
+.tool-groups{display:grid;gap:.8rem}
+.tool-group{padding:1rem;background:var(--sf);border:1px solid var(--ln);border-radius:.55rem}
+.tool-group h3{margin:0 0 .55rem;font-size:.98rem;font-weight:600}
 .exp strong{display:block}.exp span{color:var(--mu)}
 .exp-intro{margin:-.8rem 0 1rem;color:var(--mu)}
 .contact{background:var(--n);color:var(--iv);text-align:center;border:0;position:relative;overflow:hidden}
@@ -225,16 +236,17 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <article class="card big"><div class="shot"><img src="assets/manara-library-optimized.jpg" alt="منصة منارة للمكتبة الرقمية" width="1500" height="713" loading="lazy" decoding="async"></div>
 <h3 data-ar="منارة | منصة لإدارة الكتب واستعارتها رقميًا" data-en="Manara | Digital Book and Borrowing Management Platform">منارة | منصة لإدارة الكتب واستعارتها رقميًا</h3>
 <p data-ar="منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات." data-en="A digital library platform for browsing and searching books, requesting loans, and managing books, borrowing requests, and loans.">منصة لإدارة مكتبة رقمية، تتيح استعراض الكتب والبحث عنها وطلب استعارتها، مع أدوات لإدارة الكتب وطلبات الاستعارة والإعارات.</p>
-<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تحليل الاحتياجات وتصميم وتطوير المنصة." data-en="Requirements analysis, platform design, and development.">تحليل الاحتياجات وتصميم وتطوير المنصة.</span></p>
+<p class="role-note"><strong data-ar="مساهمتي:" data-en="My contribution:">مساهمتي:</strong> <span data-ar="حوّلت احتياجات المكتبة إلى تجربة لتصفّح الكتب والبحث عنها وطلب استعارتها، وطوّرت وظائف إدارة الكتب والطلبات والإعارات." data-en="I turned the library’s needs into a book browsing, search, and loan-request experience, and developed the book, request, and loan management workflows.">حوّلت احتياجات المكتبة إلى تجربة لتصفّح الكتب والبحث عنها وطلب استعارتها، وطوّرت وظائف إدارة الكتب والطلبات والإعارات.</span></p>
 <a class="preview-link" href="http://manarbasim.byethost10.com/home.php?i=1" target="_blank" rel="noopener noreferrer" data-ar="معاينة المشروع ↗" data-en="Live preview ↗">معاينة المشروع ↗</a></article>
 <article class="card"><div class="shot"><img src="assets/coworking-saas-optimized.jpg" alt="واجهة ديوان لإدارة مساحات العمل" width="1500" height="720" loading="lazy" decoding="async"></div>
 <h3 data-ar="ديوان | نظام SaaS لإدارة مساحات العمل" data-en="Diwan | Coworking Space Management SaaS">ديوان | نظام SaaS لإدارة مساحات العمل</h3>
 <p data-ar="نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها." data-en="A SaaS platform for discovering and managing coworking spaces and simplifying bookings.">نظام SaaS لاستكشاف مساحات العمل وإدارتها وتسهيل حجزها.</p>
-<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير تجربة إدارة وحجز مساحات العمل." data-en="Designing and developing the workspace management and booking experience.">تصميم وتطوير تجربة إدارة وحجز مساحات العمل.</span></p></article>
+<p class="role-note"><strong data-ar="مساهمتي:" data-en="My contribution:">مساهمتي:</strong> <span data-ar="صمّمت وطوّرت تجربة استكشاف المساحات وحجزها للزوار، ومسار إدارة المساحات والحجوزات لأصحابها." data-en="I designed and developed space discovery and booking for visitors, plus workspace and reservation management for operators.">صمّمت وطوّرت تجربة استكشاف المساحات وحجزها للزوار، ومسار إدارة المساحات والحجوزات لأصحابها.</span></p>
+<span class="preview-link placeholder" aria-disabled="true" data-ar="رابط الديمو سيُضاف قريبًا" data-en="Demo link coming soon">رابط الديمو سيُضاف قريبًا</span></article>
 <article class="card"><div class="shot"><img src="assets/gym-system-optimized.jpg" alt="نظام إدارة نادي مراس الرياضي" width="1500" height="712" loading="lazy" decoding="async"></div>
 <h3 data-ar="مراس | نظام لإدارة صالة رياضية" data-en="Miras | Gym Management System">مراس | نظام لإدارة صالة رياضية</h3>
 <p data-ar="يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد." data-en="Miras helps gyms track members, subscriptions, and payments while managing club details in one place.">يساعد مراس الأندية على متابعة الأعضاء والاشتراكات والدفعات، وإدارة تفاصيل النادي من مكان واحد.</p>
-<p class="role-note"><strong data-ar="دوري في المشروع:" data-en="My role:">دوري في المشروع:</strong> <span data-ar="تصميم وتطوير واجهات وتجربة إدارة النادي." data-en="Designing and developing the club management interface and experience.">تصميم وتطوير واجهات وتجربة إدارة النادي.</span></p>
+<p class="role-note"><strong data-ar="مساهمتي:" data-en="My contribution:">مساهمتي:</strong> <span data-ar="صمّمت واجهات الإدارة وطوّرت مسارات متابعة الأعضاء والاشتراكات والمدفوعات، لتجميع عمليات النادي في مكان واحد." data-en="I designed the admin interface and developed member, subscription, and payment workflows, bringing gym operations together in one place.">صمّمت واجهات الإدارة وطوّرت مسارات متابعة الأعضاء والاشتراكات والمدفوعات، لتجميع عمليات النادي في مكان واحد.</span></p>
 <a class="preview-link" href="http://manarbasim.byethost10.com/gym/login?i=1" target="_blank" rel="noopener noreferrer" data-ar="معاينة المشروع ↗" data-en="Live preview ↗">معاينة المشروع ↗</a>
 <div class="demo-access"><p class="demo-access-title" data-ar="بيانات دخول تجريبية" data-en="Demo login credentials">بيانات دخول تجريبية</p><dl><div><dt data-ar="البريد" data-en="Email">البريد</dt><dd><code>reception@miras.sa</code></dd></div><div><dt data-ar="كلمة السر" data-en="Password">كلمة السر</dt><dd><code>password</code></dd></div></dl><p class="demo-access-note" data-ar="استخدميهما في صفحة الدخول بعد فتح المعاينة." data-en="Use these on the login page after opening the preview.">استخدميهما في صفحة الدخول بعد فتح المعاينة.</p></div></article>
 </div>
@@ -244,15 +256,19 @@ footer{background:var(--n);color:rgba(247,241,227,.75);text-align:center;padding
 <div class="exp">
 <h2 class="disp" data-ar="الخبرة والتعليم" data-en="Experience and education">الخبرة والتعليم</h2>
 <p class="exp-intro" data-ar="أجمع بين دراستي لهندسة الحاسوب والتدريب التطبيقي والعمل الحر، وأطوّر خبرتي عبر مشاريع ويب من فهم المتطلبات إلى بناء التجربة وتسليمها." data-en="I combine my computer engineering education with practical training and freelance work, building web projects from understanding requirements through implementation and delivery.">أجمع بين دراستي لهندسة الحاسوب والتدريب التطبيقي والعمل الحر، وأطوّر خبرتي عبر مشاريع ويب من فهم المتطلبات إلى بناء التجربة وتسليمها.</p>
-<ul class="plain">
-<li><strong data-ar="هندسة الحاسوب" data-en="Computer Engineering">هندسة الحاسوب</strong><span data-ar="الجامعة الإسلامية بغزة — أساس أكاديمي في البرمجة وحل المشكلات." data-en="The Islamic University of Gaza — academic foundation in programming and problem-solving.">الجامعة الإسلامية بغزة — أساس أكاديمي في البرمجة وحل المشكلات.</span></li>
-<li><strong data-ar="تدريب مهني" data-en="Vocational training">تدريب مهني</strong><span data-ar="شركة رؤيا تك — تدريب وخبرة ضمن بيئة عمل تقنية." data-en="Ruyatech — hands-on training in a professional technology environment.">شركة رؤيا تك — تدريب وخبرة ضمن بيئة عمل تقنية.</span></li>
-<li><strong data-ar="تدريب تقني وعمل حر" data-en="Technical training and freelance work">تدريب تقني وعمل حر</strong><span data-ar="حاضنة الكلية الجامعية (UCAS) — تطبيق المهارات عبر مشاريع وتجارب عمل حر." data-en="UCAS College Incubator — applying technical skills through projects and freelance work.">حاضنة الكلية الجامعية (UCAS) — تطبيق المهارات عبر مشاريع وتجارب عمل حر.</span></li>
-</ul>
+<div class="experience-list">
+<article class="experience-item"><strong data-ar="هندسة الحاسوب" data-en="Computer Engineering">هندسة الحاسوب</strong><span data-ar="الجامعة الإسلامية بغزة · أساس في التفكير التحليلي والبرمجة." data-en="The Islamic University of Gaza · grounding in analytical thinking and programming.">الجامعة الإسلامية بغزة · أساس في التفكير التحليلي والبرمجة.</span></article>
+<article class="experience-item"><strong data-ar="تدريب مهني" data-en="Professional training">تدريب مهني</strong><span data-ar="شركة رؤيا تك · خبرة تدريبية ضمن بيئة عمل مهنية." data-en="Ruyatech · practical training in a professional work environment.">شركة رؤيا تك · خبرة تدريبية ضمن بيئة عمل مهنية.</span></article>
+<article class="experience-item"><strong data-ar="تدريب تقني وعمل حر" data-en="Technical training and freelance work">تدريب تقني وعمل حر</strong><span data-ar="حاضنة الكلية الجامعية (UCAS) · مشاريع تطبيقية وتجارب عمل حر." data-en="UCAS College Incubator · applied projects and freelance work.">حاضنة الكلية الجامعية (UCAS) · مشاريع تطبيقية وتجارب عمل حر.</span></article>
+</div>
 </div>
 <div>
 <h2 class="disp" data-ar="الأدوات" data-en="Tools">الأدوات</h2>
-<div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Flutter</span><span>FastAPI</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>PHP</span><span>Laravel</span></div>
+<div class="tool-groups">
+<article class="tool-group"><h3 data-ar="واجهات الويب" data-en="Web interfaces">واجهات الويب</h3><div class="tags"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>TypeScript</span><span>Next.js</span><span>Tailwind CSS</span></div></article>
+<article class="tool-group"><h3 data-ar="الخلفية وواجهات API" data-en="Backend &amp; APIs">الخلفية وواجهات API</h3><div class="tags"><span>PHP</span><span>Laravel</span><span>FastAPI</span><span>Supabase</span></div></article>
+<article class="tool-group"><h3 data-ar="تطبيقات الجوال" data-en="Mobile apps">تطبيقات الجوال</h3><div class="tags"><span>Flutter</span></div></article>
+</div>
 </div>
 </div></section>
 
